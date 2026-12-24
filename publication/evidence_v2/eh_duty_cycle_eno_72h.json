@@ -1,0 +1,1104 @@
+{
+  "horizon_hours": 72,
+  "sleep_power_w": 0.005,
+  "test_window_mean_harvest_ma": 13.499097222222224,
+  "day_start_timestamp": "2018-09-22T08:00:26.000000",
+  "night_start_timestamp": "2018-09-22T20:00:07.000000",
+  "analytic_eno_duty_thresholds": {
+    "Normal_QShield_1.809W": 0.022215554545069606,
+    "Medium_QShield_2.318W": 0.01732678789420906,
+    "Medium_Original_2.555W": 0.015716415842864925
+  },
+  "sweeps": {
+    "DayStart_Medium_QShield_2000mAh": {
+      "harvest_enabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.0513,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 49.84,
+          "min_soc_pct": 49.76,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 880.17
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.1207,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 63.567,
+          "brownout_hours": 8.45,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 2071.64
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.19,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 32.867,
+          "brownout_hours": 35.45,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 3263.11
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.2363,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 22.133,
+          "brownout_hours": 44.983,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 4057.42
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.2826,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 18.533,
+          "brownout_hours": 50.467,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 4851.73
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.3519,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 14.9,
+          "brownout_hours": 56.017,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 6043.2
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.4676,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 11.117,
+          "brownout_hours": 60.9,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 8028.99
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.5833,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 8.567,
+          "brownout_hours": 63.45,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 10014.77
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 1.1615,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 4.067,
+          "brownout_hours": 67.95,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 19943.69
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 2.318,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 1.867,
+          "brownout_hours": 70.15,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 39801.52
+        }
+      ],
+      "harvest_disabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.0513,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 3.68,
+          "min_soc_pct": 3.68,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 880.17
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.1207,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 33.05,
+          "brownout_hours": 38.967,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 2071.64
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.19,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 21.0,
+          "brownout_hours": 51.017,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 3263.11
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.2363,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 16.917,
+          "brownout_hours": 55.1,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 4057.42
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.2826,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 14.15,
+          "brownout_hours": 57.867,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 4851.73
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.3519,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 11.367,
+          "brownout_hours": 60.65,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 6043.2
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.4676,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 8.533,
+          "brownout_hours": 63.483,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 8028.99
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.5833,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 6.85,
+          "brownout_hours": 65.167,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 10014.77
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 1.1615,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 3.433,
+          "brownout_hours": 68.583,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 19943.69
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 2.318,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 1.717,
+          "brownout_hours": 70.3,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 39801.52
+        }
+      ]
+    },
+    "NightStart_Medium_QShield_2000mAh": {
+      "harvest_enabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.0513,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 49.75,
+          "min_soc_pct": 41.84,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 880.2
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.1207,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 53.283,
+          "brownout_hours": 10.383,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 2071.72
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.19,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 27.517,
+          "brownout_hours": 36.883,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 3263.24
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.2363,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 21.417,
+          "brownout_hours": 45.567,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 4057.59
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.2826,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 16.867,
+          "brownout_hours": 52.017,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 4851.93
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.3519,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 11.317,
+          "brownout_hours": 59.0,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 6043.45
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.4676,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 8.533,
+          "brownout_hours": 63.483,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 8029.32
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.5833,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 6.85,
+          "brownout_hours": 65.167,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 10015.18
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 1.1615,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 3.45,
+          "brownout_hours": 68.567,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 19944.51
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 2.318,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 1.733,
+          "brownout_hours": 70.283,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 970.07,
+          "cumulative_discharge_mah": 39803.16
+        }
+      ],
+      "harvest_disabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.0513,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 3.67,
+          "min_soc_pct": 3.67,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 880.2
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.1207,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 33.017,
+          "brownout_hours": 39.0,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 2071.72
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.19,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 20.95,
+          "brownout_hours": 51.067,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 3263.24
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.2363,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 16.833,
+          "brownout_hours": 55.183,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 4057.59
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.2826,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 14.067,
+          "brownout_hours": 57.95,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 4851.93
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.3519,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 11.3,
+          "brownout_hours": 60.717,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 6043.45
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.4676,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 8.517,
+          "brownout_hours": 63.5,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 8029.32
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.5833,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 6.85,
+          "brownout_hours": 65.167,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 10015.18
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 1.1615,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 3.45,
+          "brownout_hours": 68.567,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 19944.51
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 2.318,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 1.733,
+          "brownout_hours": 70.283,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 39803.16
+        }
+      ]
+    },
+    "DayStart_Normal_QShield_2000mAh": {
+      "harvest_enabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.0411,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 59.04,
+          "min_soc_pct": 49.82,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 705.37
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.0952,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 10.13,
+          "min_soc_pct": 10.13,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 1634.64
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.1493,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 43.317,
+          "brownout_hours": 23.333,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 2563.92
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.1854,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 34.45,
+          "brownout_hours": 33.733,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 3183.44
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.2215,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 23.6,
+          "brownout_hours": 42.733,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 3802.95
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.2756,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 19.0,
+          "brownout_hours": 49.767,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 4732.23
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.3658,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 14.333,
+          "brownout_hours": 56.85,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 6281.02
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.456,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 11.45,
+          "brownout_hours": 60.567,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 7829.81
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 0.907,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 5.317,
+          "brownout_hours": 66.7,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 15573.76
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 1.809,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 2.483,
+          "brownout_hours": 69.533,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 31061.67
+        }
+      ],
+      "harvest_disabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.0411,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 12.88,
+          "min_soc_pct": 12.88,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 705.37
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.0952,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 41.9,
+          "brownout_hours": 30.117,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 1634.64
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.1493,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 26.683,
+          "brownout_hours": 45.333,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 2563.92
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.1854,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 21.517,
+          "brownout_hours": 50.5,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 3183.44
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.2215,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 18.033,
+          "brownout_hours": 53.983,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 3802.95
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.2756,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 14.517,
+          "brownout_hours": 57.5,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 4732.23
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.3658,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 10.933,
+          "brownout_hours": 61.083,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 6281.02
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.456,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 8.767,
+          "brownout_hours": 63.25,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 7829.81
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 0.907,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 4.4,
+          "brownout_hours": 67.617,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 15573.76
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 1.809,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 2.2,
+          "brownout_hours": 69.817,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 31061.67
+        }
+      ]
+    },
+    "DayStart_Medium_Original_2000mAh": {
+      "harvest_enabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.056,
+          "survived_72h_zero_brownout": true,
+          "first_depletion_hour": null,
+          "brownout_hours": 0.0,
+          "final_soc_pct": 45.56,
+          "min_soc_pct": 45.56,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 961.56
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.1325,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 55.783,
+          "brownout_hours": 16.217,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 2275.11
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.209,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 28.733,
+          "brownout_hours": 40.083,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 3588.66
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.26,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 20.133,
+          "brownout_hours": 48.033,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 4464.36
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.311,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 16.85,
+          "brownout_hours": 53.033,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 5340.07
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.3875,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 13.533,
+          "brownout_hours": 58.017,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 6653.62
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.515,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 9.95,
+          "brownout_hours": 62.067,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 8842.88
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.6425,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 7.7,
+          "brownout_hours": 64.317,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 11032.13
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 1.28,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 3.65,
+          "brownout_hours": 68.367,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 21978.41
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 2.555,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 1.667,
+          "brownout_hours": 70.35,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 971.94,
+          "cumulative_discharge_mah": 43870.96
+        }
+      ],
+      "harvest_disabled": [
+        {
+          "duty_cycle": 0.02,
+          "effective_power_w": 0.056,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 71.15,
+          "brownout_hours": 0.867,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 961.56
+        },
+        {
+          "duty_cycle": 0.05,
+          "effective_power_w": 0.1325,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 30.083,
+          "brownout_hours": 41.933,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 2275.11
+        },
+        {
+          "duty_cycle": 0.08,
+          "effective_power_w": 0.209,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 19.117,
+          "brownout_hours": 52.9,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 3588.66
+        },
+        {
+          "duty_cycle": 0.1,
+          "effective_power_w": 0.26,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 15.383,
+          "brownout_hours": 56.633,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 4464.36
+        },
+        {
+          "duty_cycle": 0.12,
+          "effective_power_w": 0.311,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 12.867,
+          "brownout_hours": 59.15,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 5340.07
+        },
+        {
+          "duty_cycle": 0.15,
+          "effective_power_w": 0.3875,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 10.317,
+          "brownout_hours": 61.7,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 6653.62
+        },
+        {
+          "duty_cycle": 0.2,
+          "effective_power_w": 0.515,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 7.75,
+          "brownout_hours": 64.267,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 8842.88
+        },
+        {
+          "duty_cycle": 0.25,
+          "effective_power_w": 0.6425,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 6.217,
+          "brownout_hours": 65.8,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 11032.13
+        },
+        {
+          "duty_cycle": 0.5,
+          "effective_power_w": 1.28,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 3.117,
+          "brownout_hours": 68.9,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 21978.41
+        },
+        {
+          "duty_cycle": 1.0,
+          "effective_power_w": 2.555,
+          "survived_72h_zero_brownout": false,
+          "first_depletion_hour": 1.55,
+          "brownout_hours": 70.467,
+          "final_soc_pct": 0.0,
+          "min_soc_pct": 0.0,
+          "cumulative_harvest_mah": 0.0,
+          "cumulative_discharge_mah": 43870.96
+        }
+      ]
+    }
+  },
+  "battery_capacity_sensitivity_100pct_duty": {
+    "500mAh": {
+      "duty_100pct_enabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 0.433,
+        "brownout_hours": 71.583,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_100pct_disabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 0.433,
+        "brownout_hours": 71.583,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_10pct_enabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 8.417,
+        "brownout_hours": 58.7,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 4057.42
+      },
+      "duty_10pct_disabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 4.217,
+        "brownout_hours": 67.8,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 4057.42
+      }
+    },
+    "1000mAh": {
+      "duty_100pct_enabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 0.883,
+        "brownout_hours": 71.133,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_100pct_disabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 0.85,
+        "brownout_hours": 71.167,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_10pct_enabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 13.733,
+        "brownout_hours": 53.383,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 4057.42
+      },
+      "duty_10pct_disabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 8.45,
+        "brownout_hours": 63.567,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 4057.42
+      }
+    },
+    "2000mAh": {
+      "duty_100pct_enabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 1.867,
+        "brownout_hours": 70.15,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_100pct_disabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 1.717,
+        "brownout_hours": 70.3,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_10pct_enabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 22.133,
+        "brownout_hours": 44.983,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 4057.42
+      },
+      "duty_10pct_disabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 16.917,
+        "brownout_hours": 55.1,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 4057.42
+      }
+    },
+    "3000mAh": {
+      "duty_100pct_enabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 2.817,
+        "brownout_hours": 69.2,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_100pct_disabled": {
+        "duty_cycle": 1.0,
+        "effective_power_w": 2.318,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 2.567,
+        "brownout_hours": 69.45,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 39801.52
+      },
+      "duty_10pct_enabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 35.8,
+        "brownout_hours": 33.75,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 971.94,
+        "cumulative_discharge_mah": 4057.42
+      },
+      "duty_10pct_disabled": {
+        "duty_cycle": 0.1,
+        "effective_power_w": 0.2363,
+        "survived_72h_zero_brownout": false,
+        "first_depletion_hour": 25.283,
+        "brownout_hours": 46.733,
+        "final_soc_pct": 0.0,
+        "min_soc_pct": 0.0,
+        "cumulative_harvest_mah": 0.0,
+        "cumulative_discharge_mah": 4057.42
+      }
+    }
+  }
+}

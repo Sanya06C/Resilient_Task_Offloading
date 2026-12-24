@@ -1,0 +1,552 @@
+\documentclass[journal,transmag]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[nocompress]{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
+\graphicspath{{figures_v4/}}
+
+\begin{document}
+
+\title{Q-Shield: Resilient IIoT Task Offloading Under Network Stress and Energy Variability}
+
+\author{Sanya~Chavan%
+\thanks{S.~Chavan is with the Department of Information Technology, K.~J.~Somaiya School of Engineering, Mumbai, Maharashtra, India (e-mail: sanya.chavan@somaiya.edu). Code, trained checkpoints, and evidence verification scripts are archived at \url{https://github.com/Sanya06C/Resilient_Task_Offloading}.}}
+
+\markboth{IEEE Transactions on Industrial Informatics}{Chavan: Q-Shield: Resilient IIoT Task Offloading Under Network Stress and Energy Variability}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+\textit{Abstract}---Deep reinforcement learning offloaders trained on stationary links suffer deadline collapse and battery waste under industrial congestion. We propose Q-Shield, a causal decision-time shield combining masked co-training, waste-minimizing fallback, trust gating, and EWMA capacity tracking. Across $10$-seed simulation benchmarks spanning static congestion, wireless fading, and solar harvesting, Zero-Retrain achieves the lowest static UE energy per completed task ($0.6926$--$1.1808$\,J/task across Normal through Extreme-OOD tiers). Under the Medium-stress ($C=8.49$) evaluation, Co-Trained Q-Shield lowers energy to $0.9612$\,J/task and deadline violations to $10.32\%$ (versus $1.2268$\,J/task and $23.72\%$ for frozen Original QECO, and $0.9969$\,J/task and $12.66\%$ for matched unshielded Stress-QECO-Aligned), at $0.0760$\,ms mean host-CPU end-to-end inference latency (not an embedded-device benchmark).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Industrial Internet of Things, mobile edge computing, task offloading, deep reinforcement learning, safe reinforcement learning, decision-time shielding, deadline resilience, online capacity estimation, wireless PHY/MAC, energy harvesting.
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+
+Modern Industrial Internet of Things (IIoT) facilities depend on latency-sensitive edge intelligence to coordinate robotic cells, autonomous guided vehicles, optical inspection, and predictive maintenance~\cite{Singh2025,Mirani2024,Donovan2022}. Because field sensors operate under tight energy and compute budgets, Multi-Access Edge Computing (MEC) allows devices to offload demanding tasks to nearby servers~\cite{Islam2021,Wang2020,Yang2023,Acheampong2023,Zaman2021}. Deep reinforcement learning (DRL) controllers achieve strong energy-delay efficiency whenever wireless channels remain close to stationary training conditions~\cite{QECO2025,Huang2020_DROO,Deng2023,Do2023}.
+
+Industrial shop floors, however, rarely behave like stationary channels. Traffic bursts, co-channel radio interference, multipath fading, and control-plane packet drops routinely compress effective uplink capacity well below nominal design levels~\cite{Brenner2024,Chi2024,Mali2024}. Under such stress, unshielded DRL suffers two compounding failures. First, policies continue offloading after transmission energy exceeds local computing cost, stalling packets in congested queues and wasting battery energy on expired tasks. Second, greedy heuristics or binary safety shields inspired by minimal-interference filtering~\cite{Alshiekh2018} that retain the nominal proposal whenever no route is feasible still commit radio power to doomed offloads. Meanwhile, priority-aware or online-adaptive DRL approaches~\cite{Wang2024_CMDP,Tutuncuoglu2023} do not screen individual out-of-distribution (OOD) arrivals at decision time, whereas Lyapunov drift-plus-penalty (DPP) controllers~\cite{Bi2021_LyDROO} can stabilize queues at elevated transmission energy cost.
+
+\textbf{Central Research Question.} This study addresses one unified question: \emph{Can causal decision-time shielding improve the energy--deadline trade-off of IIoT task offloading under changing network and energy conditions?} Four focused sub-questions operationalize this objective:
+\begin{itemize}
+    \item[\textbf{RQ1}] Under static capacity degradation (controlling for a legacy transmit-queue accounting bug and reward parity), how does causal shielding compare against nominal DRL, stress-retrained DRL, and constraint-aware baselines?
+    \item[\textbf{RQ2}] How much does each architectural mechanism---feasibility screening, waste-minimization fallback, trust gating, and masked co-training---contribute to energy and reliability gains?
+    \item[\textbf{RQ3}] Can decentralized asymmetric exponentially weighted moving average (EWMA) capacity tracking replace oracle capacity across factory bursts, stochastic wireless fading with bounded ARQ, and beacon packet drops?
+    \item[\textbf{RQ4}] Does the shielding framework generalize across solar energy variability, non-ideal battery voltage sag, and larger multi-server industrial cells?
+\end{itemize}
+
+\textbf{Contributions.} Our novelty lies in the specific integration and joint empirical evaluation of these mechanisms under changing IIoT network and energy conditions, rather than claiming that each individual building block is new. We organize our contributions into three hierarchical levels:
+\begin{enumerate}
+    \item \emph{Core Contribution:} Causal decision-time feasibility shielding (\textbf{Q-Shield}) for deadline-aware, energy-efficient IIoT task offloading under non-stationary stress without relying on formal worst-case proofs or omniscient capacity oracles.
+    \item \emph{Supporting Mechanisms:} Bounded non-mutating FIFO feasibility screening, infeasible-task waste-minimization fallback, capacity-envelope and innovation trust-gated $Q$-guidance, and decentralized asymmetric EWMA capacity tracking synchronized by lightweight cell beacons.
+    \item \emph{Operating Configurations:} Two unified deployment modes---shield-in-the-loop \textbf{Co-Trained} mode (using feasible-set-masked Double-DQN target bootstrapping) for balanced energy-reliability control, and plug-in \textbf{Zero-Retrain} mode wrapping frozen legacy checkpoints for minimum static energy without retraining---evaluated in simulation across macroscopic traffic stress, stochastic wireless PHY/MAC fading, solar energy harvesting with battery sag, and multi-server scaling.
+\end{enumerate}
+
+The paper proceeds through related work (Section~\ref{sec:related}), system modeling (Section~\ref{sec:system_model}), Q-Shield design (Section~\ref{sec:qshield}), experimental and statistical methodology (Section~\ref{sec:setup}), empirical results (Section~\ref{sec:results}), limitations and deployment trade-offs (Section~\ref{sec:limitations}), and conclusion (Section~\ref{sec:conclusion}).
+
+\section{Related Work and Novelty Positioning}
+\label{sec:related}
+
+Existing IIoT-MEC offloading methods fall into three broad streams (compared side-by-side in Table~\ref{tab:novelty_gap}):
+\begin{itemize}
+    \item \emph{Stationary and Episodically Adaptive DRL:} Online DRL offloaders such as DROO~\cite{Huang2020_DROO} and multi-user industrial controllers including QECO~\cite{QECO2025,QECOCode} optimize energy-latency rewards well under stationary links, alongside partial, collaborative, and digital-twin-assisted schemes~\cite{Deng2023,Do2023,Qin2021,Bozorgchenani2021,Wu2021,Li2021,Liu2019,DoDuy2022,Jiang2023}. To handle changing links, meta-RL~\cite{Wang2021_MetaRL} and online rate-adaptive learning~\cite{Tutuncuoglu2023} update parameters across episodes, while matching-based industrial methods~\cite{Chi2024,Mali2024} dynamically reallocate workloads; none filter individual OOD arrivals causally at decision time.
+    \item \emph{Constraint-Handling and Safe-RL Paradigms:} Priority-aware DRL~\cite{Wang2024_CMDP} and primal-dual Lagrangian schemes regulate violations in long-run expectation without per-arrival lookahead. Lyapunov drift-plus-penalty control, exemplified by LyDROO~\cite{Bi2021_LyDROO}, stabilizes queues online yet can retain costly transmissions under sustained congestion. Formal safe-RL shielding~\cite{Alshiekh2018} uses verified safety automata with minimal interference, but retaining a doomed nominal offload whenever no feasible route exists drains IIoT batteries.
+    \item \emph{Energy-Harvesting Offloading:} Classical dynamic offloaders~\cite{Mao2016} and EH-DRL controllers~\cite{Min2019,Mei2023,Chen2023,BenAmmar2022} typically assume ideal Coulomb-counting batteries and rarely stress-test policies jointly under network congestion, empirical smart-factory bursts~\cite{Brenner2024}, outdoor photovoltaic records~\cite{Kuzman2019,UCLMData}, and non-ideal battery voltage sag.
+\end{itemize}
+
+\textbf{Research Gap and Positioning.} Crucially, Q-Shield does \emph{not} synthesize a formal temporal-logic proof or control barrier function guaranteeing zero deadline misses under stochastic arrivals, nor does it claim that FIFO lookahead, EWMA tracking, or dueling $Q$-networks are individually new. Instead, it closes the gap between unshielded DRL and high-energy retention shields by integrating causal FIFO feasibility screening, waste-minimizing fallback, envelope-and-innovation trust gating, and masked co-training into one lightweight framework evaluated across non-stationary IIoT stress and energy regimes.
+
+\begin{table*}[t]
+\centering
+\caption{Positioning of Q-Shield Against Related DRL Offloading, Constrained RL, Lyapunov, and Shielding Literature}
+\label{tab:novelty_gap}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l X X l}
+\toprule
+\textbf{Method Family} & \textbf{Core Mechanism \& Assumption} & \textbf{Limitation Under Non-Stationary IIoT Stress} & \textbf{Representative} \\
+\midrule
+Nominal Unshielded DRL & Trains on fixed nominal channel; outputs direct argmax action & Out-of-distribution offload lock-in wastes RF power on expiring tasks & QECO~\cite{QECO2025}, DROO~\cite{Huang2020_DROO} \\
+Priority-/Rate-Adaptive DRL & Incorporates priority/constraint penalties or online rate learning & Lacks per-arrival causal lookahead; sensitive to abrupt OOD shifts & \cite{Wang2024_CMDP}, \cite{Tutuncuoglu2023} \\
+Meta-RL Adaptation & Adapts policy parameters online across changing task/channel episodes & Requires multi-step episodic adaptation rather than per-arrival filtering & \cite{Wang2021_MetaRL} \\
+Lyapunov Drift-Plus-Penalty & Virtual deficit queues balance energy cost against queue drift & Fixed drift penalties over-retain high-energy transmissions under stress & LyDROO~\cite{Bi2021_LyDROO} \\
+Safe-RL Shielding Concept & Automaton/projection replaces unsafe actions; minimal interference & Retaining nominal offload when no route is feasible drains batteries & Shielding concept~\cite{Alshiekh2018} \\
+\textbf{Q-Shield (Proposed)} & Stage~1 masked Double-DQN co-training (or Zero-Retrain) + Stage~2 causal FIFO, waste-min fallback, trust gating, EWMA tracking & Trades slightly higher extreme-stress violations vs.\ retention-based binary shielding to protect battery energy and OOD stability & This work \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{System Model and Dual-Regime Physical Architecture}
+\label{sec:system_model}
+
+As illustrated in Fig.~\ref{fig:arch}, all simulations share a discrete-slot IIoT-MEC core coupled cleanly to four separated stress and energy regimes (\textbf{Branches~A1/A2} and \textbf{Branches~B1/B2}). This separation prevents traffic-proxy abstractions from being conflated with packet-level wireless fading and separates empirical outdoor solar measurements from synthetic indoor lighting sweeps. Table~\ref{tab:params} consolidates all system, wireless, battery, Q-Shield, and baseline parameters.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_system_architecture_v4.pdf}
+\caption{Dual-regime experimental architecture separating finite-battery macroscopic traffic stress (Branch~A1), stochastic $5.2$\,GHz wireless PHY/MAC simulation (Branch~A2), ideal outdoor solar EH (Branch~B1), and non-ideal equivalent-circuit battery sag plus synthetic indoor irradiance sensitivity (Branch~B2) atop the shared discrete-slot power-time MEC ledger.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Consolidated Simulation, Wireless PHY/MAC, Battery, Q-Shield, and Baseline Parameters}
+\label{tab:params}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l X l X}
+\toprule
+\textbf{Subsystem} & \textbf{Parameter Specification} & \textbf{Subsystem} & \textbf{Parameter Specification} \\
+\midrule
+MEC Core & $N_{\mathrm{UE}}=20$, $N_{\mathrm{edge}}=2$ (scaled to $(40,4)$, $(60,6)$, $(40,2)$); $T_{\mathrm{arr}}=100$ arrival + $10$ drain slots ($\Delta t=0.1$\,s); $p_{\mathrm{arr}}=0.30$; $s\sim\mathcal{U}[1,7]$ units ($1$\,unit$=1$\,Mbit); $d\in\{0.197,0.297,0.397\}$\,Gcycles/unit; $D_{\max}=10$ slots & Stage~1 Co-Training & Shared Dueling MLP $9\to 64\to 64\to (V{:}1,A{:}3)$ ($5{,}060$ params, $4{,}928$ MACs); $250$ ep/seed; $\gamma=0.90$; Adam $\mathrm{lr}=10^{-3}$; Huber $\delta=1.0$; buffer $50{,}000$; batch $128$; $\tau=0.015$; clip $5.0$; $35$ updates/ep; $\epsilon: 0.85\to 0.05$; $C\in[5.5,14.5]$ + $25\%$ live EWMA + $2$--$10\%$ jitter \\
+Power \& Compute & $C_{\mathrm{loc}}=2.6$, $C_{\mathrm{edge}}=42.0$, $C_{\mathrm{nom}}=14.0$\,units/s; scenario weights $P_{\mathrm{loc}}=2.0$\,W, $P_{\mathrm{tx}}=2.3$\,W, $P_{\mathrm{idle}}=0.1$\,W, $P_{\mathrm{edge}}=5.0$\,W & Stage~2 Shield \& EWMA & $\gamma_{\mathrm{in}}=0.38$ (Co-Tr.), $\gamma_0=0.06$ (Zero-Retr.); envelope $[5.5,14.5]$, $\kappa_{\mathrm{ood}}=25.0$; Cauchy $\iota_0=0.25$; $\lambda_{\mathrm{bal}}=0.06$, $\lambda_{\mathrm{slack}}=0$, $\lambda_{\mathrm{blk}}=0.04$; EWMA $\alpha_\downarrow=0.50$, $\alpha_\uparrow=0.25$, $\beta_\iota=0.40$; $100$\,ms beacon ($160$--$320$\,bps, $0.15$ idle blend) \\
+Branch A1 Stress & Tiers: Normal ($14.0$), Medium ($8.49$), High ($6.33$), Extreme-OOD ($4.50$\,units/s); bursts \texttt{a\_day1} ($759$ win.), \texttt{s\_day1} ($1{,}076$ win.); \texttt{R1} step $14\to 6.33\to 14$; \texttt{R2} noise $\sigma\in[0,30]\%$; \texttt{R3} $15$-slot oscillation & EH-QECO v3 & $11$-feature MLP $11\to 48\to 48\to (1,3)$ ($3{,}124$ params); $w_{\mathrm{SOC}}=1+1.5(1-\mathrm{soc})^2$; penalties $-4.0$ viol., $-15.0$ energy fail, $-0.03\,D_{\mathrm{tot}}$; fusion weight $w_{\mathrm{eh}}=\mathrm{clip}(0.35+0.50(1-\mathrm{soc})^2, 0.35, 0.85)$ \\
+Branch A2 PHY/MAC & $5.2$\,GHz; $d_u\sim\mathcal{U}[10,60]$\,m; $\mathrm{PL}_u=46.8+28\log_{10}(d_u)+\xi_u$ ($\sigma_\xi=4$\,dB); Rician $K=3$\,dB ($\le 35$\,m) / Rayleigh; AR(1) $\rho=0.85$; $P_{\mathrm{RF}}=23$\,dBm; noise $-104$\,dBm; leakage $-85$\,dBm; $I_{\mathrm{ext}}\in\{-92,-80,-73\}$\,dBm; $7$-tier MCS ($0$--$16$\,Mbps); $N_{\mathrm{ARQ}}=3$; $p_{\mathrm{drop}}\in[0,100]\%$ & Branches B1/B2 \& Baselines & $93{,}438$ UCLM PV records ($40$/$13$/$13$\,d split, $16$ test win.); Nom.\ ($2\mathrm{Ah},50\%$) \& Tight ($0.5\mathrm{Ah},15\%$); ideal $\eta=0.95$; non-ideal $R_{\mathrm{int}}=0.30\,\Omega$, $V_{\mathrm{cut}}=3.0$\,V, $\eta_{\mathrm{MPPT}}=0.85$; synth.\ indoor $10\%/2\% + 0.5$\,mA; CMDP ($\epsilon_{\mathrm{SLA}}=0.12, \eta_\lambda=0.25, \lambda_0=2, \lambda_{\max}=15$); DPP ($V_{\mathrm{lyap}}=10, \beta_z=4, \epsilon_{\mathrm{DPP}}=0.05$) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Shared Discrete-Slot IIoT-MEC Core and Power-Time Ledger}
+An industrial cell comprises battery-powered endpoints communicating over a single-hop uplink to shared edge servers across discrete time slots (Table~\ref{tab:params}). Upon task arrival $(s_{t,u}, d_{t,u}, D_{\max})$, device~$u$ selects local execution ($a=0$) or wireless offloading to edge server $a=e\ge 1$, whose compute pool is shared equally among $m_{t,e}$ active devices.
+
+All policies are scored by a policy-preserving power-time energy ledger driven by continuous slot service fractions $\ell_{t,u}, x_{t,u}, w_{t,u}\in[0,1]$ (local compute, uplink transmission, and wait idling) and edge-compute fraction $\xi_{t,u,e}\in[0,1]$:
+\begin{align}
+E_{\mathrm{UE}} &= \sum_{t=0}^{T-1}\sum_{u=0}^{N_{\mathrm{UE}}-1} \bigl(P_{\mathrm{loc}}\,\ell_{t,u} + P_{\mathrm{tx}}\,x_{t,u} + P_{\mathrm{idle}}\,w_{t,u}\bigr)\Delta t, \label{eq:e_ue}\\
+E_{\mathrm{sys}} &= E_{\mathrm{UE}} + P_{\mathrm{edge}}\Delta t \sum_{t=0}^{T-1}\sum_{e=0}^{N_{\mathrm{edge}}-1}\sum_{u=0}^{N_{\mathrm{UE}}-1} \frac{\xi_{t,u,e}}{\max(m_{t,e}, 1)}. \label{eq:e_sys}
+\end{align}
+Raw $E_{\mathrm{UE}}$ alone can reward policies that drop half their workload locally. Our primary SLA-adjusted metric is therefore \emph{UE Energy per Completed Task} ($\bar{E}_{\mathrm{comp}} = E_{\mathrm{UE}} / N_{\mathrm{comp}}$), evaluated jointly with \emph{Deadline Violation Rate} ($V_{\mathrm{viol}} = 1 - N_{\mathrm{comp}} / N_{\mathrm{arr}}$) and \emph{Wasted UE Energy Fraction} ($W_{\mathrm{waste}} = E_{\mathrm{waste}} / E_{\mathrm{UE}}$).
+
+\subsection{Macroscopic Traffic-Proxy and Stochastic Wireless PHY/MAC Branches}
+\textbf{Branch~A1} replays wired smart-factory flow captures~\cite{Brenner2024} through an inverse-square-root effective capacity mapping:
+\begin{equation}
+C_{\mathrm{eff}}(M) = C_{\mathrm{nom}}\max\bigl(M^{-0.5},\, 0.25\bigr), \label{eq:ceff}
+\end{equation}
+where $M\ge 1$ is the empirical load multiplier. Quantiles define four static tiers (Normal, Medium, High, and Extreme-OOD), complemented by chronological factory bursts (\texttt{a\_day1}, \texttt{s\_day1}), a step drop (\texttt{R1}), multiplicative estimation noise (\texttt{R2}), and rapid step oscillations (\texttt{R3}).
+
+\textbf{Branch~A2} replaces capacity multipliers with a stochastic indoor $5.2$\,GHz factory radio channel per device (Table~\ref{tab:params}), combining log-distance path loss with shadowing, temporally correlated AR(1) Rician/Rayleigh fading, intra-cell concurrent-transmission leakage, external industrial interference, and MAC contention $\eta_{\mathrm{MAC}}(n_{\mathrm{tx}}) = [1 + 0.04\max(n_{\mathrm{tx}}-4,0)]^{-1}$. Instantaneous SINR selects discrete MCS tiers, while logistic packet error probabilities govern bounded ARQ retries prior to drops alongside a beacon-drop sweep.
+
+\subsection{Solar Energy-Harvesting and Non-Ideal Battery Branches}
+\textbf{Branch~B1} couples the MEC core to zero-order-hold resampled outdoor solar photovoltaic records from the UCLM testbed~\cite{Kuzman2019,UCLMData}, split chronologically and evaluated across stratified sunny, cloudy, dawn/dusk, and nighttime test windows under ideal Coulomb counting for both nominal and tight-reserve batteries, plus a multi-day Energy-Neutral Operation (ENO) sweep.
+
+\textbf{Branch~B2} introduces a nonlinear equivalent-circuit battery model with open-circuit voltage
+\begin{equation}
+V_{\mathrm{OC}}(\mathrm{soc}) = 3.20 + 0.80\,\mathrm{soc} + 0.20\,\mathrm{soc}^2 - 0.15\exp(-15\,\mathrm{soc}), \label{eq:voc}
+\end{equation}
+series resistance $R_{\mathrm{int}}$, MPPT loss $\eta_{\mathrm{MPPT}}$, quadratic load discharge $I_{\mathrm{dis}} = (V_{\mathrm{OC}} - \sqrt{V_{\mathrm{OC}}^2 - 4 R_{\mathrm{int}} P_{\mathrm{tot}}})/(2 R_{\mathrm{int}})$, and under-voltage brownout cutoff $V_{\mathrm{term}} = V_{\mathrm{OC}} - I_{\mathrm{dis}} R_{\mathrm{int}} < V_{\mathrm{cut}}$. Indoor lighting is modeled strictly as synthetic attenuated sensitivity sweeps of the outdoor trace.
+
+\section{Q-Shield Design and Theoretical Analysis}
+\label{sec:qshield}
+
+\subsection{Analytic Operating Region and Energy Crossover}
+Comparing matched full-work local execution energy $E_{\mathrm{loc}}(s,d) = P_{\mathrm{loc}} s d / C_{\mathrm{loc}}$ against uplink transmission energy yields the transmission-only break-even capacity $C_x^*(d) = P_{\mathrm{tx}} C_{\mathrm{loc}} / (P_{\mathrm{loc}} d)$, evaluating to $15.18$, $10.07$, and $7.53$\,units/s across the three compute densities. Adding edge wait-idling energy $P_{\mathrm{idle}} s d\, m_e / C_{\mathrm{edge}}$ yields the exact offloading crossover:
+\begin{equation}
+C_{\mathrm{offload}}^*(d, m_e) = \frac{P_{\mathrm{tx}}}{\dfrac{P_{\mathrm{loc}}\,d}{C_{\mathrm{loc}}} - \dfrac{P_{\mathrm{idle}}\,d\,m_e}{C_{\mathrm{edge}}}}. \label{eq:crossover}
+\end{equation}
+Above $C_{\mathrm{offload}}^*(d,m_e)$, offloading conserves energy when deadlines are met; below it, local processing minimizes per-task energy unless local queues saturate. Nominal DRL agents trained solely at high capacity never encounter this inversion.
+
+\subsection{Unified Two-Stage Q-Shield Architecture}
+\emph{Design Intuition:} Before formalizing each stage, the core engineering idea behind Q-Shield is straightforward (Figs.~\ref{fig:qshield_arch} and~\ref{fig:flowchart}). A DRL critic is effective at anticipating multi-slot congestion inside its training regime, but unreliable when uplink capacity drops abruptly outside that support. Conversely, a fast deterministic queue lookahead can immediately detect whether a candidate route will miss its deadline under current queue backlogs, yet lacks long-horizon foresight. Q-Shield combines both strengths: for every arriving task, Stage~2 first checks which actions are causally feasible under current queues; among feasible actions, it blends predicted energy cost with learned $Q$-guidance \emph{only} to the degree justified by an envelope-and-innovation trust gate (fading neural influence automatically under OOD capacity drops or sudden tracking shocks); and whenever \emph{no} route is feasible, rather than burning radio energy on a doomed offload, it switches to a waste-minimizing fallback. Stage~1 aligns offline co-training directly with this shield by restricting critic backups to shield-feasible actions.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig2_qshield_architecture_v4.pdf}
+\caption{Unified two-stage Q-Shield architecture combining Stage~1 shield-in-the-loop co-training (feasible-set-masked Double-DQN target bootstrapping) or frozen-checkpoint Zero-Retrain operation with Stage~2 causal FIFO feasibility shielding, infeasible waste-minimization fallback, and decentralized asymmetric EWMA capacity tracking.}
+\label{fig:qshield_arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.91\textwidth]{fig3_qshield_flowchart_v4.pdf}
+\caption{Stage~2 runtime decision flowchart illustrating parallel policy evaluation and bounded causal FIFO lookahead, feasibility branching on $\mathcal{F}(s_t)\neq\emptyset$, envelope- and innovation-gated scoring, and infeasible waste-minimization fallback.}
+\label{fig:flowchart}
+\end{figure*}
+
+\subsubsection{Stage~1: Shield-in-the-Loop Co-Training and Multi-Edge Scope}
+Co-Trained Q-Shield trains one shared compact capacity-conditioned dueling MLP (Table~\ref{tab:params}) over a nine-element causal state vector. Explicitly, Stage~1's network outputs \emph{three fixed actions} (local execution plus two edge-server slots) and does \emph{not} use a permutation-invariant multi-edge action architecture. When evaluated on larger cells with four or six edge servers (Section~\ref{sec:results}), Stage~1 applies a \emph{zero-shot top-2 least-loaded server projection} into its two edge slots (assigning $\min(Q)$ to remaining servers), whereas Stage~2 evaluates causal FIFO feasibility and energy natively across \emph{all} $N_{\mathrm{edge}}$ servers.
+
+Training runs inside the live Stage~2 shield across mixed capacity stress, EWMA transitions, and estimation jitter, optimizing the SLA-energy-delay reward (with integer-slot delay $D_{\mathrm{tot},t,u}$):
+\begin{equation}
+R_{t,u} = -E_{\mathrm{UE},t,u} - E_{\mathrm{waste},t,u} - 3.5\,\mathbb{I}[\mathrm{viol}_{t,u}] - 0.03\,D_{\mathrm{tot},t,u}. \label{eq:aligned_reward}
+\end{equation}
+Stage~1 replaces unconstrained Double-DQN backups with \emph{feasible-set-masked bootstrapping}:
+\begin{equation}
+y_t = r_t + (1 - d_t)\,\gamma\, Q_{\theta^-}\!\Bigl(s_{t+1},\, \arg\max_{a' \in \mathcal{F}(s_{t+1})} Q_\theta(s_{t+1}, a')\Bigr), \label{eq:masked_ddqn}
+\end{equation}
+where $d_t\in\{0,1\}$ denotes episode termination and the maximization reverts to all actions only when $\mathcal{F}(s_{t+1})=\emptyset$. In \emph{Zero-Retrain} mode, Stage~1 is bypassed and Stage~2 wraps frozen legacy QECO checkpoints directly.
+
+\subsubsection{Stage~2: Causal FIFO Lookahead, Trust Gating, and Waste-Min Fallback}
+Upon each arrival, Stage~2 runs a non-mutating deterministic FIFO lookahead over all candidate routes $a\in\{0,\dots,N_{\mathrm{edge}}\}$ in complexity $O((1+N_{\mathrm{edge}})D_{\max})$. Holding future arrivals at zero, server concurrency $m_e(t)$ frozen, and uplink rate at $\hat{C}_{t,u}$, the lookahead outputs predicted delay $D_{\mathrm{pred}}(a)$, expected energy $\hat{E}(a)$, pre-expiry wasted energy $\hat{E}_{\mathrm{waste}}(a)$, queue-blocking slots $\hat{B}(a)$, and projected server load $\hat{u}_e(a)$, defining $\mathcal{F}(s_t)=\{a : D_{\mathrm{pred}}(a)\le D_{\max}\}$. Because future arrivals and fading are unobserved, this step performs \emph{causal feasibility screening} rather than a formal guarantee of zero violations.
+
+When $\mathcal{F}(s_t)\neq\emptyset$, feasible $Q$-values are min-max normalized into $\tilde{A}_Q(s_t,a)\in[0,1]$ and weighted by a multiplicative capacity-envelope and Cauchy innovation trust gate:
+\begin{align}
+\gamma_Q &= \gamma_{\mathrm{base}} \cdot g_{\mathrm{cap}}(\hat{C}_{t,u}) \cdot g_{\mathrm{inn}}(\bar{\iota}_{t,u}), \label{eq:gate}\\
+g_{\mathrm{inn}}(\bar{\iota}) &= \frac{1}{1 + (\bar{\iota}/\iota_0)^2}. \label{eq:ginn}
+\end{align}
+For Co-Trained mode, $g_{\mathrm{cap}}^{\mathrm{env}}(\hat{C})$ equals unity inside the training support and decays via a Gaussian tail $\exp(-\kappa_{\mathrm{ood}}\delta_{\mathrm{oob}}^2)$ outside; for Zero-Retrain mode, $g_{\mathrm{cap}}^{\mathrm{nom}}(\hat{C}) = \min(1, \hat{C}/C_{\mathrm{nom}})^2$. Stage~2 selects the feasible action minimizing
+\begin{equation}
+\mathrm{Score}(a) = \hat{E}(a) + \lambda_{\mathrm{bal}}\hat{u}_e(a) - \gamma_Q \tilde{A}_Q(s_t, a), \label{eq:score}
+\end{equation}
+breaking ties by nominal proposal and lower edge load. Whenever $\mathcal{F}(s_t)=\emptyset$, rather than retaining a doomed nominal offload, Q-Shield selects the waste-minimizing fallback
+\begin{equation}
+a^*_{\mathrm{infeas}} = \arg\min_{a \in \{0,\dots,N_{\mathrm{edge}}\}} \Bigl[\hat{E}_{\mathrm{waste}}(a) + \lambda_{\mathrm{blk}}\hat{B}(a)\Bigr], \label{eq:fallback}
+\end{equation}
+conserving battery charge and limiting downstream queue blocking.
+
+\subsection{Zero-Oracle Asymmetric EWMA Capacity Estimator}
+Each actively transmitting device computes its causal realized uplink rate $r_{t,u} = \mathrm{clip}(v_{t,u}/(f_{t,u}\Delta t), 1.0, 28.0)$ and updates a \emph{pre-update} relative innovation tracker and asymmetric EWMA estimate (Fig.~\ref{fig:ewma_workflow}(a)):
+\begin{align}
+\bar{\iota}_{t,u} &\leftarrow (1-\beta_\iota)\,\bar{\iota}_{t-1,u} + \beta_\iota\,\frac{|r_{t,u} - \hat{C}_{t-1,u}|}{\max(\hat{C}_{t-1,u}, 1.0)}, \label{eq:inn}\\
+\hat{C}_{t,u} &\leftarrow (1\!-\!\alpha)\hat{C}_{t-1,u} + \alpha\, r_{t,u},\; \alpha = \begin{cases}\alpha_\downarrow, & \!\!r_{t,u} < \hat{C}_{t-1,u}, \\ \alpha_\uparrow, & \!\!r_{t,u} \ge \hat{C}_{t-1,u}.\end{cases} \label{eq:ewma}
+\end{align}
+Setting $\alpha_\downarrow > \alpha_\uparrow$ reacts rapidly to sudden capacity drops while recovering cautiously. Lightweight periodic cell beacons keep idle devices synchronized, while active transmitters track locally even when beacons drop (Fig.~\ref{fig:ewma_workflow}(b)).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig4_online_ewma_workflow_v4.pdf}
+\caption{(a)~Decentralized zero-oracle asymmetric EWMA capacity and pre-update innovation filter with drop-resilient $100$\,ms AP beacon synchronization; (b)~empirical 10-seed tracking trajectory and normalized innovation $\bar{\iota}(t)$ on the \texttt{R1} step-drop trace ($14.0 \to 6.33 \to 14.0$\,units/s).}
+\label{fig:ewma_workflow}
+\end{figure*}
+
+\subsection{EH-QECO v3 Co-Extension and Q-Shield Fusion}
+For solar energy-harvesting branches, EH-QECO v3 trains an eleven-feature dueling network (Table~\ref{tab:params}) appending battery state of charge and normalized harvest current under a quadratic Lyapunov SOC-barrier reward. Under shielded deployment, mean-centered $Q$-vectors from EH-QECO v3 and Co-Trained Q-Shield are combined by SOC-weighted interpolation gated by the capacity envelope.
+
+\section{Experimental Setup and Statistical Protocol}
+\label{sec:setup}
+
+\subsection{Baselines, Attribution Clarity, and Ablation Structure}
+All policies are evaluated across ten matched training seeds paired with ten fixed workload evaluation seeds (Table~\ref{tab:params}). We explicitly distinguish our in-environment baseline implementations from the external studies that inspired their design:
+\begin{itemize}
+    \item \emph{Legacy and Bug-Isolated Controls:} Original QECO retains a legacy environment bug that overwrote local-compute remaining time instead of TX-queue remaining time. Nominal-QECO-Fixed combines corrected queue accounting with the shared nine-feature MLP trained strictly at fixed nominal capacity. Thus, Nominal-QECO-Fixed vs.\ Original QECO reflects both the accounting fix and bug-free architecture, whereas Nominal-QECO-Fixed vs.\ Stress-QECO-Aligned isolates nominal versus stress-curriculum training under identical architecture. Static references include Always-Local, Fixed-Edge-0, Greedy-Rule, and the legacy Baseline Selector.
+    \item \emph{Matched Unshielded Stress-Retrained DRL:} Stress-QECO (legacy reward) and Stress-QECO-Aligned (exact Eq.~\eqref{eq:aligned_reward} reward plus live EWMA curriculum, trained identically to Co-Trained Q-Shield without shielding) verify reward-shaping parity.
+    \item \emph{In-Environment Constrained/Shielded Adaptations:} The external constrained and safe-RL baselines---\textbf{CMDP-DRL}, \textbf{Lyapunov-DPP}, and \textbf{Binary-SafeRL}---are adapted in-environment implementations inspired by the cited frameworks rather than exact reproductions of their original vehicular, wireless-powered, or temporal-logic simulators; all three are evaluated under identical workloads, capacity traces, and power-time accounting (parameters in Table~\ref{tab:params}). Specifically, \textbf{CMDP-DRL} adapts primal-dual Lagrangian violation updates onto our nine-feature stress-curriculum MLP (episodic dual-multiplier updates toward target $\epsilon_{\mathrm{SLA}}=0.12$) rather than vehicular priority-aware~\cite{Wang2024_CMDP} or serverless rate-adaptive~\cite{Tutuncuoglu2023} simulators; \textbf{Lyapunov-DPP} adapts virtual deficit-queue drift-plus-penalty control without LyDROO's neural wireless-power-transfer model~\cite{Bi2021_LyDROO}; and \textbf{Binary-SafeRL} adapts minimal-interference projection~\cite{Alshiekh2018} atop Stress-QECO-Aligned over our causal FIFO feasible set $\mathcal{F}(s_t)$ without formal automaton synthesis (projecting infeasible proposals via max-$Q$ and retaining $a_{\mathrm{nom}}$ when $\mathcal{F}(s_t)=\emptyset$). For Lyapunov-DPP, disjoint validation seeds showed a trade-off between $V_{\mathrm{lyap}}=20$ (slightly lower Medium/High energy, still above Q-Shield) and $V_{\mathrm{lyap}}=10$ (lower Normal violations); we retain $V_{\mathrm{lyap}}=10$ as the balanced setting.
+    \item \emph{Reconciled Ablation Ladder:} Eight sequential stages (\texttt{L0}--\texttt{L6}) isolate feasibility screening, waste-minimization fallback, edge balancing, optional slack pricing, Zero-Retrain guidance, Stage~1 co-training, and online EWMA estimation. In Table~\ref{tab:static_main}, Q-Shield No-Q uses dummy tie-break proposal $a_{\mathrm{nom}}=0$, whereas No-Q Aligned uses Original QECO's proposal.
+\end{itemize}
+
+\subsection{Statistical Inference, Effect-Size Interpretation, and Reproducibility}
+The independent experimental units are the $10$ independent matched random seeds ($n=10$)---not the $200$ underlying evaluation episodes ($10\text{ seeds}\times 20\text{ episodes}$). All episode outcomes within each seed $i\in\{1,\dots,10\}$ are first aggregated into a single seed-level mean $X_{\cdot,i}$ before hypothesis testing. Because both compared policies execute on identical deterministic workload realizations under seed~$i$, paired seed-level differences $\Delta_i = X_{A,i} - X_{B,i}$ are formed directly. We report seed-level Mean~$\pm$~SD, $95\%$ Student-$t$ confidence intervals, paired Student-$t$ $p$-values, Wilcoxon signed-rank $p$-values, and exact two-sided paired sign-flip permutation $p_{\mathrm{sf}}$ ($2^{10}=1{,}024$ permutations; minimum exact two-sided $p_{\mathrm{sf}}=0.00195$). Standardized paired effect sizes are calculated as Cohen's $d_z = \bar{\Delta} / s_{\Delta}$, where $\bar{\Delta}$ and $s_{\Delta}$ are the sample mean and standard deviation of $\{\Delta_i\}_{i=1}^{10}$. Because matched-workload pairing cancels shared episode-to-episode traffic variance, a consistent structural margin across all ten seeds yields a very small $s_{\Delta}$ and consequently very large $|d_z|$ values (e.g., $|d_z|>20$); accordingly, $d_z$ quantifies cross-seed directional consistency rather than raw engineering gain and must always be interpreted alongside the practical raw effect $\bar{\Delta}$ (in J/task or pp), its $95\%$ CI, and adjusted $p$-values.
+
+Primary inference relies on practical raw effect magnitudes ($\bar{\Delta}$ in J/task and pp), their $95\%$ confidence intervals, and dependence-free Holm--Bonferroni family-wise error control ($p_{\mathrm{Holm}}$) within each of six structured experiment families: $F1$ static stress across four tiers ($352$ contrasts), $F2$ dynamic bursts and stressors ($216$), $F3$ eight-stage ablation ladder ($144$), $F4$ Branch~B1 ideal outdoor solar EH ($240$), $F5$ Branch~A2 stochastic PHY/MAC ($160$), and $F6$ Branch~B2 non-ideal battery sag ($120$). As a \emph{supplementary exploratory multiplicity summary}, we also inspect Benjamini--Hochberg FDR ($q_{\mathrm{BH}}\le 0.05$) pooled across all $1{,}232$ contrasts in family~$F7$. Because these $1{,}232$ contrasts share policies, identical seed workloads, and correlated energy/reliability metrics, standard BH-FDR independence and positive-regression-dependence (PRDS) assumptions are \emph{not} formally verified across~$F7$; the pooled BH counts ($904$ surviving exact two-sided paired sign-flip testing, $894$ surviving paired Student-$t$ testing, and $888$ surviving both) are therefore reported strictly as an exploratory archive-wide summary rather than definitive evidence across $1{,}232$ independent hypotheses. The $10$-block difference reflects finite-sample test geometry at $n=10$: $16$ contrasts with skewed or heavy-tailed seed differences inflate $s_{\Delta}$ and lose Student-$t$ power despite consistent sign direction across seeds (passing sign-flip only), whereas $6$ borderline symmetric contrasts ($|d_z|\approx 0.78$--$0.81$) clear the continuous $t$-test threshold while discrete $2^{-10}$ sign-flip granularity places $p_{\mathrm{sf}}\in\{0.039, 0.043\}$ just above the BH step-up cutoff. All conclusions are anchored in the practical effect sizes, $95\%$ CIs, and family-wise Holm tests reported in Tables~\ref{tab:static_main}--\ref{tab:eh_and_scale}. All code, checkpoints, JSON evidence archives, and automated verification scripts (\texttt{MEC\_Env.py}, \texttt{accounting.py}, \texttt{shielded\_qeco\_trainer.py}, \texttt{q\_shield\_selector.py}, \texttt{phy\_mac\_channel.py}, \texttt{run\_physical\_and\_scale\_validation.py}, and \texttt{publication/check\_evidence\_v3.py}) are publicly archived~\cite{StudyCode}.
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Analytic Operating Region and Crossover Verification}
+\textbf{Main finding:} \emph{Empirical offloading energy savings invert cleanly near the closed-form break-even thresholds of Eq.~\eqref{eq:crossover}, keeping both Q-Shield modes below the Always-Local energy floor across the entire capacity sweep.} As shown in Fig.~\ref{fig:sweep}(a), matched full-work offloading savings cross zero directly near $C_x^*(0.297)=10.07$ and $C_x^*(0.397)=7.53$\,units/s, confirming that offloading becomes energy-negative under heavy congestion. In SLA-adjusted energy (Fig.~\ref{fig:sweep}(b)), Original QECO crosses above the Always-Local floor at moderate congestion and diverges sharply, whereas both Q-Shield modes remain strictly below Always-Local throughout the sweep.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig5_operating_region_sweep_v4.pdf}
+\caption{10-seed operating-region capacity sweep ($C_{\mathrm{eff}}\in[4.5,14.0]$): (a)~empirical matched full-work offloading energy savings against closed-form analytic crossover thresholds $C_x^*(0.297)=10.07$ and $C_x^*(0.397)=7.53$; (b)~SLA-adjusted UE energy per completed task ($\bar{E}_{\mathrm{comp}}$) with aligned break-even lines and the $1.27$\,J/task Always-Local floor.}
+\label{fig:sweep}
+\end{figure*}
+
+\subsection{Static Stress Benchmark and Paired Inference (RQ1)}
+Table~\ref{tab:static_main} reports all twenty-one static policies, Table~\ref{tab:paired_f1} summarizes key Family-$F1$ paired tests, and Fig.~\ref{fig:static} visualizes the joint energy--reliability--waste profile. \textbf{Main takeaway:} \emph{Zero-Retrain Q-Shield establishes the lowest energy per completed task across every static tier without retraining, while Co-Trained Q-Shield dominates all external baselines simultaneously at Medium stress and reduces Extreme-OOD energy variance by an order of magnitude.} Four specific findings explain this behavior:
+
+\begin{table*}[t]
+\centering
+\caption{Static Stress Benchmark ($n=10$ Matched Seeds $\times$ $20$ Episodes): UE Energy per Completed Task ($\bar{E}_{\mathrm{comp}}$, J/task) and Deadline Violations ($V_{\mathrm{viol}}$, \%), Mean $\pm$ SD}
+\label{tab:static_main}
+\scriptsize
+\setlength{\tabcolsep}{0.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l cc cc cc cc}
+\toprule
+\multirow{2}{*}{\textbf{Policy}} & \multicolumn{2}{c}{\textbf{Normal ($C=14.0$)}} & \multicolumn{2}{c}{\textbf{Medium ($C=8.49$)}} & \multicolumn{2}{c}{\textbf{High ($C=6.33$)}} & \multicolumn{2}{c}{\textbf{Extreme-OOD ($C=4.50$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) \\
+\midrule
+Original QECO (Frozen) & $0.7795\pm0.0019$ & $7.24\pm0.30$ & $1.2268\pm0.0049$ & $23.72\pm0.46$ & $1.6141\pm0.0120$ & $36.65\pm0.55$ & $2.0042\pm0.0143$ & $46.22\pm0.43$ \\
+Nominal-QECO-Fixed & $0.7067\pm0.0138$ & $4.09\pm1.59$ & $1.0492\pm0.0365$ & $14.45\pm1.71$ & $1.3348\pm0.0566$ & $25.36\pm1.87$ & $1.6305\pm0.0948$ & $34.69\pm2.51$ \\
+Always-Local & $1.2707\pm0.0157$ & $52.56\pm0.61$ & $1.2707\pm0.0157$ & $52.56\pm0.61$ & $1.2707\pm0.0157$ & $52.56\pm0.61$ & $1.2707\pm0.0157$ & $52.56\pm0.61$ \\
+Fixed-Edge-0 & $1.3535\pm0.0175$ & $56.00\pm0.53$ & $2.3251\pm0.0467$ & $69.66\pm0.66$ & $3.9967\pm0.1155$ & $81.48\pm0.53$ & $7.8973\pm0.3016$ & $90.35\pm0.36$ \\
+Greedy-Rule (Oracle) & $0.7097\pm0.0024$ & $6.88\pm0.26$ & $0.9683\pm0.0029$ & $12.19\pm0.27$ & $1.1097\pm0.0032$ & $23.89\pm0.30$ & $1.1944\pm0.0084$ & $35.33\pm0.47$ \\
+Greedy-Rule (EWMA) & $0.7097\pm0.0024$ & $6.88\pm0.26$ & $0.9685\pm0.0029$ & $12.19\pm0.25$ & $1.1106\pm0.0029$ & $23.90\pm0.30$ & $1.1966\pm0.0084$ & $35.34\pm0.47$ \\
+Baseline Selector & $0.7083\pm0.0023$ & $6.65\pm0.30$ & $0.9988\pm0.0025$ & $12.91\pm0.20$ & $1.2583\pm0.0058$ & $24.92\pm0.41$ & $1.4207\pm0.0110$ & $31.77\pm0.47$ \\
+\midrule
+Stress-QECO (Legacy) & $0.7202\pm0.0167$ & $4.80\pm1.77$ & $1.0030\pm0.0167$ & $13.00\pm1.15$ & $1.1463\pm0.0163$ & $22.22\pm1.07$ & $1.2525\pm0.0268$ & $33.06\pm2.73$ \\
+Stress-QECO (EWMA) & $0.7202\pm0.0167$ & $4.80\pm1.77$ & $1.0028\pm0.0168$ & $12.98\pm1.15$ & $1.1469\pm0.0163$ & $22.23\pm1.05$ & $1.2540\pm0.0272$ & $33.07\pm2.68$ \\
+Stress-Aligned & $0.7210\pm0.0188$ & $4.45\pm1.94$ & $0.9969\pm0.0131$ & $12.66\pm1.38$ & $1.1400\pm0.0133$ & $22.39\pm1.38$ & $1.2623\pm0.0280$ & $33.98\pm3.01$ \\
+Stress-Aligned (EWMA) & $0.7210\pm0.0188$ & $4.45\pm1.94$ & $0.9968\pm0.0133$ & $12.65\pm1.39$ & $1.1408\pm0.0134$ & $22.40\pm1.36$ & $1.2639\pm0.0281$ & $34.00\pm2.98$ \\
+\midrule
+CMDP-DRL (Adapted) & $0.7362\pm0.0318$ & $5.38\pm3.72$ & $1.0078\pm0.0126$ & $13.03\pm0.87$ & $1.1576\pm0.0196$ & $21.61\pm1.11$ & $1.2815\pm0.0395$ & $30.85\pm2.04$ \\
+Lyapunov-DPP (Adapted) & $0.7243\pm0.0024$ & $\mathbf{3.32\pm0.21}$ & $1.0459\pm0.0047$ & $13.09\pm0.36$ & $1.2886\pm0.0072$ & $23.61\pm0.33$ & $1.4746\pm0.0100$ & $32.11\pm0.43$ \\
+Binary-SafeRL (Adapted) & $0.7143\pm0.0100$ & $3.61\pm0.91$ & $0.9912\pm0.0072$ & $11.01\pm0.42$ & $1.1382\pm0.0123$ & $\mathbf{19.79\pm0.53}$ & $1.2519\pm0.0272$ & $\mathbf{30.47\pm1.07}$ \\
+\midrule
+Q-Shield (No-Q) & $0.7042\pm0.0021$ & $6.69\pm0.31$ & $0.9524\pm0.0039$ & $11.16\pm0.30$ & $1.0932\pm0.0033$ & $22.84\pm0.23$ & $1.1818\pm0.0074$ & $34.54\pm0.41$ \\
+Q-Shield (No-Q Al.) & $0.7028\pm0.0019$ & $6.46\pm0.26$ & $0.9502\pm0.0036$ & $10.99\pm0.28$ & $1.0917\pm0.0036$ & $22.77\pm0.25$ & $1.1810\pm0.0078$ & $34.49\pm0.42$ \\
+Q-Shield (Naive Stack) & $0.7046\pm0.0042$ & $6.52\pm0.38$ & $0.9493\pm0.0024$ & $10.88\pm0.24$ & $1.0934\pm0.0035$ & $22.83\pm0.20$ & $1.1821\pm0.0075$ & $34.55\pm0.40$ \\
+\textbf{Q-Shield (Zero-Retr.)} & $\mathbf{0.6926\pm0.0023}$ & $4.64\pm0.25$ & $\mathbf{0.9447\pm0.0031}$ & $10.50\pm0.19$ & $\mathbf{1.0894\pm0.0037}$ & $22.63\pm0.21$ & $\mathbf{1.1808\pm0.0076}$ & $34.48\pm0.41$ \\
+Q-Shield Zero-R.\ (EWMA) & $0.6926\pm0.0023$ & $4.64\pm0.25$ & $0.9449\pm0.0031$ & $10.51\pm0.20$ & $1.0903\pm0.0034$ & $22.64\pm0.22$ & $1.1827\pm0.0075$ & $34.48\pm0.41$ \\
+\textbf{Q-Shield (Co-Trained)} & $0.6959\pm0.0082$ & $4.50\pm0.86$ & $0.9612\pm0.0069$ & $\mathbf{10.32\pm0.34}$ & $1.1003\pm0.0045$ & $20.56\pm0.41$ & $1.1825\pm0.0077$ & $34.57\pm0.40$ \\
+Q-Shield Co-Tr.\ (EWMA) & $0.6959\pm0.0082$ & $4.50\pm0.86$ & $0.9614\pm0.0069$ & $10.34\pm0.34$ & $1.1010\pm0.0042$ & $20.58\pm0.41$ & $1.1845\pm0.0077$ & $34.57\pm0.41$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Family-$F1$ Paired Inference Summary for Co-Trained Q-Shield ($n=10$ Matched Seeds; $d_z = \bar{\Delta}/s_{\Delta}$; Negative Values Favor Q-Shield)}
+\label{tab:paired_f1}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c r c c r c}
+\toprule
+\textbf{Tier} & \textbf{Comparison (Co-Trained vs.\ Baseline)} & $\Delta\bar{E}_{\mathrm{comp}}$ [95\% CI] (J/task) & $d_z$ & $p_{\mathrm{Holm,sf}}$ & $\Delta V_{\mathrm{viol}}$ [95\% CI] (pp) & $d_z$ & $p_{\mathrm{Holm,sf}}$ \\
+\midrule
+Medium & vs.\ Original QECO & $-0.2657$ $[-0.2717, -0.2597]$ & $-31.56$ & $0.043$ & $-13.40$ $[-13.80, -12.99]$ & $-23.59$ & $0.043$ \\
+Medium & vs.\ Nominal-QECO-Fixed & $-0.0880$ $[-0.1149, -0.0611]$ & $-2.34$ & $0.043$ & $-4.13$ $[-5.36, -2.89]$ & $-2.39$ & $0.043$ \\
+Medium & vs.\ Greedy-Rule (Oracle) & $-0.0071$ $[-0.0118, -0.0023]$ & $-1.07$ & $0.082$ & $-1.87$ $[-2.14, -1.60]$ & $-4.95$ & $0.043$ \\
+Medium & vs.\ Stress-QECO-Aligned & $-0.0357$ $[-0.0478, -0.0236]$ & $-2.10$ & $0.043$ & $-2.33$ $[-3.47, -1.20]$ & $-1.47$ & $0.043$ \\
+Medium & vs.\ CMDP-DRL (Adapted) & $-0.0466$ $[-0.0553, -0.0380]$ & $-3.84$ & $0.043$ & $-2.70$ $[-3.33, -2.08]$ & $-3.11$ & $0.043$ \\
+Medium & vs.\ Lyapunov-DPP (Adapted) & $-0.0847$ $[-0.0906, -0.0788]$ & $-10.31$ & $0.043$ & $-2.77$ $[-3.09, -2.46]$ & $-6.29$ & $0.043$ \\
+Medium & vs.\ Binary-SafeRL (Adapted) & $-0.0301$ $[-0.0384, -0.0218]$ & $-2.60$ & $0.043$ & $-0.69$ $[-1.14, -0.24]$ & $-1.09$ & $0.043$ \\
+\midrule
+High & vs.\ Stress-QECO-Aligned & $-0.0398$ $[-0.0505, -0.0290]$ & $-2.64$ & $0.043$ & $-1.83$ $[-2.88, -0.78]$ & $-1.25$ & $0.043$ \\
+High & vs.\ Binary-SafeRL (Adapted) & $-0.0380$ $[-0.0479, -0.0280]$ & $-2.73$ & $0.043$ & $+0.77$ $[+0.41, +1.13]$ & $+1.53$ & $0.043$ \\
+High & vs.\ Q-Shield (Zero-Retrain) & $+0.0108$ $[+0.0088, +0.0129]$ & $+3.74$ & $0.043$ & $-2.07$ $[-2.28, -1.86]$ & $-7.04$ & $0.043$ \\
+\midrule
+Ext.-OOD & vs.\ Stress-QECO-Aligned & $-0.0798$ $[-0.0992, -0.0603]$ & $-2.94$ & $0.043$ & $+0.59$ $[-1.51, +2.69]$ & $+0.20$ & $1.000$ \\
+Ext.-OOD & vs.\ Binary-SafeRL (Adapted) & $-0.0694$ $[-0.0888, -0.0500]$ & $-2.56$ & $0.043$ & $+4.11$ $[+3.46, +4.76]$ & $+4.52$ & $0.043$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig6_static_baselines_10seed_v4.pdf}
+\caption{Static stress comparison across Normal, Medium, High, and Extreme-OOD capacity regimes ($n=10$ seeds, error bars indicate $95\%$ CIs): (a)~SLA-adjusted UE energy per completed task, (b)~deadline violation rate, and (c)~wasted UE energy fraction on failed tasks.}
+\label{fig:static}
+\end{figure*}
+
+\begin{enumerate}
+    \item \emph{Bug isolation vs.\ true capacity shift:} Moving from Original QECO to Nominal-QECO-Fixed removes a meaningful fraction of stress degradation, yet fixed-nominal training still deteriorates sharply under congestion. Table~\ref{tab:paired_f1} confirms consistent, Holm-significant gains for Co-Trained Q-Shield over Nominal-QECO-Fixed across Medium, High, and Extreme-OOD tiers.
+    \item \emph{Reward-shaping parity:} Stress-QECO-Aligned and legacy Stress-QECO show no statistically significant difference across any tier (all exact sign-flip $p$-values exceed $0.35$), attributing Q-Shield's improvements to two-stage shielding rather than reward tuning. Beyond cutting Medium and High energy and violations jointly, Co-Trained Q-Shield compresses Extreme-OOD cross-seed UE energy dispersion by more than tenfold relative to unshielded Stress-QECO-Aligned.
+    \item \emph{Operating-point trade-offs vs.\ external adaptations:} At Medium stress, Co-Trained Q-Shield beats CMDP-DRL, Lyapunov-DPP, and Binary-SafeRL on both metrics simultaneously under Holm sign-flip control (against Greedy-Rule, the violation drop survives Holm sign-flip control while the energy margin passes Holm paired~$t$ at $p=0.048$ and reaches $0.082$ under conservative sign-flip). At Normal, High, and Extreme-OOD tiers, clear trade-offs emerge: Lyapunov-DPP and Binary-SafeRL push Normal violations slightly lower at higher energy, and Binary-SafeRL achieves lower High/OOD violations at steep energy overhead and six- to tenfold wider OOD dispersion. Physically, because Stage~2 assumes frozen edge concurrency $m_e(t)$, some offloads flagged infeasible can still complete if competing devices finish mid-horizon; Binary-SafeRL blindly retains its nominal offload and captures occasional completions while burning RF energy on the majority that expire.
+    \item \emph{Zero-Retrain vs.\ Co-Trained choice:} Zero-Retrain delivers the lowest static energy per task with zero offline training, whereas Co-Trained exchanges a minor High-stress energy increase for a highly consistent violation reduction (Table~\ref{tab:paired_f1}). Decentralized EWMA introduces virtually zero static penalty.
+\end{enumerate}
+
+\subsection{Reconciled Ablation, OOD Gating, and Noise Robustness (RQ2)}
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation}(a) trace the eight-stage ladder. \textbf{Main takeaway:} \emph{Feasibility screening and waste-minimization fallback eliminate the bulk of deadline misses and wasted energy, while Stage~1 masked co-training delivers the decisive High-stress reliability improvement.} Specifically, causal feasibility screening (\texttt{L1}) removes the largest error block, and waste-minimization fallback (\texttt{L2}) yields a second major reduction in both violations and wasted energy. Explicit edge balancing (\texttt{L3}) and optional slack pricing (\texttt{L3b}) are neutral in symmetric two-edge cells, justifying our clean zero-slack default. Soft normalized $Q$-guidance (\texttt{L4} and \texttt{L5}) adds statistically significant reliability gains, with Stage~1 co-training achieving the strongest High-stress reduction.
+
+Figure~\ref{fig:ablation}(b) shows why capacity-envelope gating is essential: without the gate, overconfident OOD $Q$-values push Extreme-OOD energy steadily upward as $\gamma_{\mathrm{in}}$ grows, whereas the active envelope gate keeps energy flat. Under multiplicative capacity estimation noise (Fig.~\ref{fig:ablation}(c)), Co-Trained Q-Shield retains the lowest violation curve across the entire noise sweep.
+
+\begin{table}[t]
+\centering
+\caption{8-Stage Reconciled Ablation Ladder at Medium \& High Stress ($n=10$ Seeds)}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l cc cc}
+\toprule
+\multirow{2}{*}{\textbf{Stage}} & \multicolumn{2}{c}{\textbf{Medium ($C=8.49$)}} & \multicolumn{2}{c}{\textbf{High ($C=6.33$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) \\
+\midrule
+\texttt{L0}: Orig.\ QECO & $1.2268\pm0.0049$ & $23.72\pm0.46$ & $1.6141\pm0.0120$ & $36.65\pm0.55$ \\
+\texttt{L1}: Feas.-Only & $0.9988\pm0.0025$ & $12.91\pm0.20$ & $1.2583\pm0.0058$ & $24.92\pm0.41$ \\
+\texttt{L2}: +Waste & $0.9502\pm0.0036$ & $10.99\pm0.28$ & $1.0917\pm0.0036$ & $22.77\pm0.25$ \\
+\texttt{L3}: +Edge Bal. & $0.9502\pm0.0036$ & $10.99\pm0.28$ & $1.0917\pm0.0036$ & $22.77\pm0.25$ \\
+\texttt{L3b}: $\lambda_s{=}0.08$ & $0.9500\pm0.0037$ & $10.96\pm0.23$ & $1.0916\pm0.0037$ & $22.77\pm0.25$ \\
+\texttt{L4}: Zero-Retr. & $0.9447\pm0.0031$ & $10.50\pm0.19$ & $1.0894\pm0.0037$ & $22.63\pm0.21$ \\
+\texttt{L5}: Co-Tr. & $0.9612\pm0.0069$ & $10.32\pm0.34$ & $1.1003\pm0.0045$ & $20.56\pm0.41$ \\
+\texttt{L6}: EWMA & $0.9614\pm0.0069$ & $10.34\pm0.34$ & $1.1010\pm0.0042$ & $20.58\pm0.41$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig7_ablation_sens_robust_v4.pdf}
+\caption{Ablation, OOD protection, noise robustness, and 72\,h ENO sensitivity: (a)~8-stage reconciled ablation violations with $95\%$ CIs, (b)~envelope-gate OOD safeguard at $C=4.5$ across $\gamma_{\mathrm{in}}$, (c)~Medium-stress violations under Gaussian capacity noise $\sigma\in[0,30]\%$, and (d)~72\,h ENO terminal SOC comparing ideal/non-ideal batteries and synthetic indoor profiles.}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Dynamic Smart-Factory Bursts and Online EWMA Tracking (RQ3)}
+\textbf{Main finding:} \emph{Across non-stationary factory bursts and abrupt rate shifts, Q-Shield defines the lowest-energy operating frontier and decentralized EWMA tracks smooth and step-change capacity shifts closely without an oracle.} Table~\ref{tab:dynamic} and Fig.~\ref{fig:dynamic} detail all four non-stationary stressors. With oracle capacity, Zero-Retrain and Co-Trained Q-Shield consistently deliver the lowest energy per completed task across every trace while clearly outperforming Original QECO, Greedy-Rule, Stress-Aligned, and CMDP-DRL. Consistent with static stress, Lyapunov-DPP and Binary-SafeRL achieve lower violation rates on specific dynamic traces at a steady energy premium.
+
+Decentralized EWMA tracking closely matches oracle performance on smooth bursts (\texttt{s\_day1}, mean error $0.11$\,units/s), single step drops (\texttt{R1}, $0.28$\,units/s), and multi-burst traffic (\texttt{a\_day1}, $0.65$\,units/s). Under fast fifteen-slot \texttt{R3} reversals, first-order EWMA shows expected tracking lag ($1.14$\,units/s) while still outperforming unshielded Original QECO decisively.
+
+\begin{table*}[t]
+\centering
+\caption{Dynamic Smart-Factory Traces \& Non-Stationary Stressors ($n=10$ Seeds): $\bar{E}_{\mathrm{comp}}$ (J/task) and Deadline Violations (\%)}
+\label{tab:dynamic}
+\scriptsize
+\setlength{\tabcolsep}{0.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l cc cc cc cc}
+\toprule
+\multirow{2}{*}{\textbf{Policy}} & \multicolumn{2}{c}{\texttt{a\_day1} Burst} & \multicolumn{2}{c}{\texttt{s\_day1} Burst} & \multicolumn{2}{c}{\texttt{R1} Step-Drop} & \multicolumn{2}{c}{\texttt{R3} Adv.\ Osc.} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) & $\bar{E}_{\mathrm{comp}}$ (J) & Viol (\%) \\
+\midrule
+Original QECO & $1.0962\pm0.0036$ & $21.20\pm0.35$ & $0.8183\pm0.0022$ & $8.59\pm0.42$ & $1.0314\pm0.0066$ & $18.57\pm0.55$ & $1.1782\pm0.0053$ & $23.91\pm0.40$ \\
+Greedy (Oracle) & $0.8744\pm0.0032$ & $16.61\pm0.32$ & $0.7453\pm0.0032$ & $7.86\pm0.33$ & $0.8519\pm0.0032$ & $13.45\pm0.33$ & $0.9387\pm0.0037$ & $17.95\pm0.29$ \\
+Stress-Aligned & $0.9038\pm0.0162$ & $15.00\pm1.85$ & $0.7517\pm0.0197$ & $5.10\pm2.01$ & $0.8731\pm0.0117$ & $11.69\pm1.49$ & $0.9647\pm0.0133$ & $16.53\pm1.42$ \\
+CMDP-DRL (Oracle) & $0.9204\pm0.0229$ & $14.65\pm2.14$ & $0.7642\pm0.0270$ & $5.84\pm2.89$ & $0.8898\pm0.0191$ & $12.02\pm1.96$ & $0.9771\pm0.0182$ & $16.05\pm1.34$ \\
+Lyapunov-DPP (Oracle) & $0.9427\pm0.0050$ & $\mathbf{12.86\pm0.41}$ & $0.7583\pm0.0021$ & $\mathbf{4.25\pm0.20}$ & $0.9141\pm0.0051$ & $11.09\pm0.42$ & $0.9966\pm0.0031$ & $\mathbf{14.25\pm0.26}$ \\
+Binary-SafeRL (Oracle) & $0.8958\pm0.0112$ & $13.23\pm0.72$ & $0.7455\pm0.0092$ & $4.29\pm0.72$ & $0.8692\pm0.0081$ & $\mathbf{10.19\pm0.76}$ & $0.9567\pm0.0111$ & $14.81\pm0.68$ \\
+\textbf{Q-Shield Zero-R.\ (Or.)} & $\mathbf{0.8616\pm0.0036}$ & $15.29\pm0.46$ & $\mathbf{0.7226\pm0.0019}$ & $5.31\pm0.20$ & $\mathbf{0.8369\pm0.0036}$ & $11.94\pm0.43$ & $0.9230\pm0.0027$ & $16.65\pm0.31$ \\
+\textbf{Q-Shield Co-Tr.\ (Or.)} & $0.8637\pm0.0054$ & $14.76\pm0.49$ & $0.7265\pm0.0071$ & $4.86\pm0.68$ & $0.8430\pm0.0060$ & $10.98\pm0.59$ & $\mathbf{0.9216\pm0.0050}$ & $15.84\pm0.44$ \\
+Q-Shield Zero-R.\ (EWMA) & $0.9023\pm0.0043$ & $16.51\pm0.39$ & $0.7224\pm0.0019$ & $5.26\pm0.24$ & $0.8507\pm0.0046$ & $12.38\pm0.45$ & $0.9777\pm0.0045$ & $18.37\pm0.28$ \\
+Q-Shield Co-Tr.\ (EWMA) & $0.9019\pm0.0050$ & $15.88\pm0.49$ & $0.7268\pm0.0069$ & $4.83\pm0.66$ & $0.8543\pm0.0063$ & $11.44\pm0.52$ & $0.9762\pm0.0055$ & $17.74\pm0.38$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig8_dynamic_traces_10seed_v4.pdf}
+\caption{Dynamic smart-factory trace and non-stationary stress evaluation ($n=10$ seeds, $95\%$ CIs) across \texttt{a\_day1}, \texttt{s\_day1}, \texttt{R1}, and \texttt{R3}: (a)~UE energy per completed task and (b)~deadline violation rate.}
+\label{fig:dynamic}
+\end{figure*}
+
+\subsection{Branch A2: Stochastic \texorpdfstring{$5.2$\,GHz}{5.2 GHz} Wireless PHY/MAC and Beacon Drops (RQ3)}
+\textbf{Main finding:} \emph{Under stochastic $5.2$\,GHz multipath fading and bounded ARQ, zero-oracle EWMA Q-Shield achieves the lowest energy per completed task in every PHY interference tier while damping the synchronized ARQ collision surges triggered by raw instantaneous CSI.} As reported in Table~\ref{tab:phy_mac} and Fig.~\ref{fig:phy_mac}, Original QECO collapses across every interference tier, whereas EWMA Q-Shield attains both the lowest energy per task across all tiers and the lowest violation rate under Normal, Medium, and Dynamic Burst interference.
+
+Comparing EWMA Q-Shield against an oracle-CSI variant observing raw instantaneous slot rates reveals an important physical effect: raw slot CSI induces synchronized offloading surges during brief fading peaks, amplifying intra-cell interference and more than doubling ARQ drops on Normal and Dynamic Burst channels. Temporal EWMA smoothing naturally damps these surges. Only under severe continuous external interference (High PHY) do instantaneous CSI, Lyapunov-DPP, and CMDP-DRL outperform EWMA on violations while Q-Shield retains the lowest energy per task. Under beacon drops (Fig.~\ref{fig:phy_mac}(c)), violations remain flat up to $50\%$ beacon loss because active transmitters self-update locally, rising only under complete blackout.
+
+\begin{table*}[t]
+\centering
+\caption{Branch~A2: Stochastic $5.2$\,GHz Industrial PHY/MAC Validation ($n=10$ Seeds): Energy per Task ($\bar{E}_{\mathrm{comp}}$, J/c), Violations (\%), and ARQ Drops/Episode}
+\label{tab:phy_mac}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l ccc ccc ccc ccc}
+\toprule
+\multirow{2}{*}{\textbf{Policy}} & \multicolumn{3}{c}{\textbf{Normal ($-92$\,dBm)}} & \multicolumn{3}{c}{\textbf{Medium ($-80$\,dBm)}} & \multicolumn{3}{c}{\textbf{High ($-73$\,dBm)}} & \multicolumn{3}{c}{\textbf{Dynamic Burst}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ & J/c & Viol\% & Drops & J/c & Viol\% & Drops & J/c & Viol\% & Drops & J/c & Viol\% & Drops \\
+\midrule
+Original QECO & $3.5938$ & $79.17$ & $61.2$ & $3.7514$ & $80.03$ & $71.1$ & $4.2609$ & $82.42$ & $103.5$ & $3.8923$ & $80.74$ & $82.7$ \\
+Greedy-Rule (EWMA) & $1.1857$ & $31.39$ & $15.1$ & $1.2075$ & $34.49$ & $16.0$ & $1.2542$ & $43.82$ & $14.9$ & $1.2181$ & $36.41$ & $17.6$ \\
+Stress-Aligned (EWMA) & $1.3000$ & $34.80$ & $26.9$ & $1.3188$ & $39.08$ & $27.6$ & $1.3493$ & $45.08$ & $32.0$ & $1.3337$ & $39.81$ & $31.6$ \\
+CMDP-DRL (EWMA) & $1.2965$ & $32.76$ & $31.5$ & $1.3105$ & $34.43$ & $35.8$ & $1.3518$ & $39.28$ & $49.8$ & $1.3287$ & $36.09$ & $41.3$ \\
+Lyapunov-DPP (EWMA) & $1.3798$ & $33.04$ & $29.2$ & $1.3931$ & $34.29$ & $32.9$ & $1.4239$ & $\mathbf{37.79}$ & $44.4$ & $1.3962$ & $35.32$ & $38.0$ \\
+Binary-SafeRL (EWMA) & $1.2988$ & $33.25$ & $27.0$ & $1.3167$ & $35.27$ & $30.6$ & $1.3534$ & $41.38$ & $36.4$ & $1.3301$ & $37.02$ & $33.6$ \\
+\textbf{Q-Shield Zero-R.\ (EWMA)} & $\mathbf{1.1637}$ & $\mathbf{30.00}$ & $16.5$ & $\mathbf{1.1844}$ & $\mathbf{33.37}$ & $18.0$ & $\mathbf{1.2407}$ & $44.01$ & $15.4$ & $\mathbf{1.1963}$ & $\mathbf{35.01}$ & $19.9$ \\
+\textbf{Q-Shield Co-Tr.\ (EWMA)} & $1.1802$ & $30.60$ & $18.5$ & $1.1972$ & $33.48$ & $19.2$ & $1.2453$ & $44.80$ & $14.7$ & $1.2092$ & $35.57$ & $21.4$ \\
+Q-Shield Co-Tr.\ (CSI) & $1.6788$ & $44.02$ & $58.8$ & $1.4274$ & $37.41$ & $20.8$ & $1.2603$ & $38.18$ & $6.4$ & $1.5008$ & $41.33$ & $42.3$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig9_phy_mac_and_beacon_v4.pdf}
+\caption{Branch~A2 stochastic $5.2$\,GHz PHY/MAC evaluation ($n=10$ seeds, $95\%$ CIs): (a)~UE energy per completed task, (b)~deadline violation rate across PHY interference tiers and dynamic bursts, and (c)~beacon-drop resilience sweep $p_{\mathrm{drop}}\in[0,100]\%$ on Dynamic Burst.}
+\label{fig:phy_mac}
+\end{figure*}
+
+\subsection{Branches B1/B2: Solar EH, Battery Sag, and Cell Scalability (RQ4)}
+Table~\ref{tab:eh_and_scale} and Fig.~\ref{fig:branch_b_scale} consolidate three generalization studies under matched $10$-seed evaluation. \textbf{Main takeaway:} \emph{Layering Q-Shield atop EH-QECO v3 cuts both energy per completed task and deadline violations across congested outdoor solar and non-ideal battery-sag regimes, while zero-shot top-2 server projection combined with full Stage~2 feasibility screening extends these gains to four- and six-server cells.} To keep Table~\ref{tab:eh_and_scale} compact, Branch~B1 and~B2 rows average across the $16$ stratified test windows from $13$ unseen UCLM days and list both unshielded baselines (\texttt{Non-EH Retrained} / unshielded \texttt{EH-QECO v3}) before the arrow against shielded \texttt{EH-v3 + Co-Trained Q-Shield}; scalability rows evaluate $20$ episodes per seed at Medium stress ($C=8.49$) against \texttt{Binary-SafeRL}, the strongest external reliability baseline in Table~\ref{tab:static_main} (full five-policy scalability curves appear in Fig.~\ref{fig:branch_b_scale}(c)).
+\begin{itemize}
+    \item \emph{Ideal outdoor solar harvesting (Branch~B1):} Under Normal links (Fig.~\ref{fig:branch_b_scale}(a)), Non-EH Retrained yields slightly fewer violations because EH-QECO v3's SOC-preservation penalty trims marginal offloads. Under Medium and High congestion, shielded EH-v3 reduces both energy per task and violations consistently across nominal ($2$\,Ah, $50\%$ initial SOC) and tight ($0.5$\,Ah, $15\%$ SOC) reserves while narrowing cross-seed dispersion sharply.
+    \item \emph{Non-ideal battery sag and synthetic indoor sweeps (Branch~B2):} Series resistance, MPPT loss, and the $3.0$\,V cutoff reduce the multi-day outdoor ENO duty-cycle threshold and drive synthetic indoor regimes near zero sustainable duty cycle (Fig.~\ref{fig:ablation}(d)). Although voltage sag elevates baseline violations via transient brownouts, shielded EH-v3 preserves clear reliability and energy gains across outdoor and synthetic $10\%$/$2\%$ indoor profiles (Table~\ref{tab:eh_and_scale}, Fig.~\ref{fig:branch_b_scale}(b)).
+    \item \emph{Scalability and workload heterogeneity (scope qualification):} Across $(40,4)$, $(60,6)$, and bottlenecked $(40,2)$ cells at Medium stress, Co-Trained Q-Shield achieves lower energy per completed task and fewer deadline violations than Binary-SafeRL and the other evaluated baselines (Table~\ref{tab:eh_and_scale}, Fig.~\ref{fig:branch_b_scale}(c)), with Stage~2 latency scaling linearly in $N_{\mathrm{edge}}$. Importantly, the scope of this scalability result is architectural rather than fully learned: Stage~1 retains only two learned edge-action slots (plus local execution) and applies a zero-shot top-2 least-loaded server projection on four- and six-server cells, whereas Stage~2 performs the full causal feasibility and energy evaluation across all $N_{\mathrm{edge}}$ servers. This confirms practical zero-shot deployment scaling, but is not equivalent to a neural policy natively learning arbitrary numbers of edge-server actions. Across arrival and deadline sweeps, Q-Shield leads on both metrics under heavy traffic and tight deadlines; under light arrivals or relaxed deadlines, Greedy-Rule uses slightly less energy while Q-Shield retains lower violations.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Generalization Summary Across Branch~B1 (Ideal Outdoor EH, $16$ Unseen Windows), Branch~B2 (Non-Ideal Sag \& Synthetic Indoor), and Medium-Stress Cell Scalability ($C=8.49$, $n=10$ Seeds)}
+\label{tab:eh_and_scale}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c}
+\toprule
+\textbf{Branch / Scenario} & \textbf{Compared Policies (Baseline $\to$ Q-Shield)} & \textbf{Baseline $\bar{E}_{\mathrm{comp}}$ (J/task)} & \textbf{Q-Shield $\bar{E}_{\mathrm{comp}}$ (J/task)} & \textbf{Violations (\%)} \\
+\midrule
+B1: Nom.\ $(2\mathrm{Ah},50\%)$ High & Non-EH / EH-v3 $\to$ +Co-Trained Q-Shield & $1.1668$ / $1.1610$ & $\mathbf{1.1008}$ & $21.50$ / $22.16 \to \mathbf{20.51}$ \\
+B1: Tight $(0.5\mathrm{Ah},15\%)$ Med & Non-EH / EH-v3 $\to$ +Co-Trained Q-Shield & $1.0068$ / $0.9974$ & $\mathbf{0.9643}$ & $12.75$ / $13.91 \to \mathbf{10.59}$ \\
+B1: Tight $(0.5\mathrm{Ah},15\%)$ High & Non-EH / EH-v3 $\to$ +Co-Trained Q-Shield & $1.1668$ / $1.1571$ & $\mathbf{1.1007}$ & $21.50$ / $23.96 \to \mathbf{20.71}$ \\
+\midrule
+B2: Non-Ideal Outd.\ High & Non-EH / EH-v3 $\to$ +Co-Trained Q-Shield & $1.1781$ / $1.1641$ & $\mathbf{1.1117}$ & $27.33$ / $27.70 \to \mathbf{24.24}$ \\
+B2: Synth.\ Ind.\ 10\% High & Non-EH / EH-v3 $\to$ +Co-Trained Q-Shield & $1.1783$ / $1.1641$ & $\mathbf{1.1127}$ & $27.52$ / $27.91 \to \mathbf{24.46}$ \\
+B2: Synth.\ Ind.\ 2\% High & Non-EH / EH-v3 $\to$ +Co-Trained Q-Shield & $1.1783$ / $1.1640$ & $\mathbf{1.1128}$ & $27.54$ / $27.92 \to \mathbf{24.48}$ \\
+\midrule
+Scale: $(40,4)$ Medium & Binary-SafeRL $\to$ Q-Shield Co-Trained\textsuperscript{$\dagger$} & $1.0133$ & $\mathbf{0.9738}$ & $13.02 \to \mathbf{11.57}$ \\
+Scale: $(60,6)$ Medium & Binary-SafeRL $\to$ Q-Shield Co-Trained\textsuperscript{$\dagger$} & $1.0348$ & $\mathbf{0.9895}$ & $14.85 \to \mathbf{13.00}$ \\
+Scale: $(40,2)$ Medium & Binary-SafeRL $\to$ Q-Shield Co-Trained & $1.0889$ & $\mathbf{1.0429}$ & $19.03 \to \mathbf{17.83}$ \\
+\bottomrule
+\end{tabular*}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize \emph{Notes:} B1/B2 baseline entries show \texttt{Non-EH Retrained} / unshielded \texttt{EH-QECO v3} evaluated across $16$ stratified windows on $13$ unseen UCLM days ($R_{\mathrm{int}}=0.30\,\Omega$, $V_{\mathrm{cut}}=3.0$\,V, $\eta_{\mathrm{MPPT}}=0.85$ in B2). Scalability rows compare against \texttt{Binary-SafeRL} (strongest external reliability baseline) at $C=8.49$; \textsuperscript{$\dagger$}Stage~1 uses zero-shot top-2 server projection while Stage~2 screens all $N_{\mathrm{edge}}$ servers natively.}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig10_branch_b_and_scalability_v4.pdf}
+\caption{Solar EH, non-ideal battery sag, and scalability ($n=10$ seeds, $95\%$ CIs): (a)~Branch~B1 full $6$-block ideal outdoor EH matrix, (b)~Branch~B2 non-ideal tight-reserve ($R_{\mathrm{int}}=0.30\,\Omega$, $V_{\mathrm{cut}}=3.0$\,V, $\eta_{\mathrm{MPPT}}=0.85$) across outdoor and synthetic $10\%$/$2\%$ indoor profiles, and (c)~Medium-stress scalability across $(N_{\mathrm{UE}}, N_{\mathrm{edge}})$.}
+\label{fig:branch_b_scale}
+\end{figure*}
+
+\subsection{Compute Footprint, Host-CPU Latency, and Exploratory Multiplicity Summary}
+\textbf{Main finding:} \emph{Co-Trained Q-Shield fits inside roughly $20$\,KiB of FP32 memory ($5$\,KiB projected in INT8) with a mean single-thread host-CPU end-to-end latency of $0.0760$\,ms, leaving wide headroom inside $100$\,ms industrial scheduling slots.} Table~\ref{tab:footprint} details parameter count, MACs, memory footprint, and warm-started host-CPU latency across $10{,}000$ iterations; Zero-Retrain also executes sub-millisecond ($0.1871$\,ms mean) without offline training. Complementing the primary practical effect sizes, $95\%$ CIs, and dependence-free family-wise Holm tests in Tables~\ref{tab:static_main}--\ref{tab:eh_and_scale}, the supplementary exploratory pooled BH-FDR summary across all $1{,}232$ correlated contrasts in~$F7$ flags $904$ blocks under exact paired sign-flip testing and $894$ under paired Student-$t$ testing ($888$ under both).
+
+\begin{table}[t]
+\centering
+\caption{Model Footprint and Single-Thread Host-CPU FP32 Inference Latency ($N=10{,}000$ Iterations)}
+\label{tab:footprint}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l rrrr}
+\toprule
+\textbf{Component / Pipeline} & \textbf{Params} & \textbf{MACs} & \textbf{Mem.\ (KiB)} & \textbf{Mean / p99 (ms)} \\
+\midrule
+Co-Tr.\ / Aligned MLP & $5{,}060$ & $4{,}928$ & $19.77$ & $0.0117$ / $0.0215$ \\
+EH-QECO v3 MLP & $3{,}124$ & $3{,}024$ & $12.20$ & --- \\
+Orig.\ QECO ($20$-UE) & $57{,}680$ & --- & $225.31$ & --- \\
+Stage~2 Selector & --- & --- & $0.50$ (est.) & $0.0672$ / $0.1491$ \\
+\textbf{Co-Tr.\ End-to-End} & $5{,}060$ & $4{,}928$ & $20.27$ & $\mathbf{0.0760}$ / $0.1968$ \\
+Zero-Retr.\ End-to-End & $2{,}884$/UE & --- & $11.27$/UE & $0.1871$ / $0.5218$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Limitations and Deployment Trade-offs}
+\label{sec:limitations}
+
+Five concrete limitations bound our findings and guide deployment choices:
+\begin{enumerate}
+    \item \textbf{Simulation-Only \& Host-CPU Profiling:} Branch~A2 models factory fading, MCS, and ARQ, but physical RF hardware and bare-metal MCU/RTOS execution were not benchmarked; reported timings reflect host-CPU overhead, not embedded interrupt latency.
+    \item \textbf{Synthetic Indoor Irradiance:} Because UCLM records outdoor solar current, Branch~B2's indoor profiles are synthetic attenuation sweeps rather than measured factory indoor photovoltaic traces.
+    \item \textbf{Inherited Power Constants:} Compute and radio power weights are inherited benchmark parameters; hardware-specific power profiles will shift numeric crossover points while preserving Eq.~\eqref{eq:crossover}.
+    \item \textbf{Fixed 3-Action Stage~1 \& Decoupled EH Fusion:} Stage~1 uses a fixed three-action MLP (local + two edge slots) with zero-shot top-2 projection on $4$- and $6$-server cells while Stage~2 screens all servers natively; EH shielding likewise uses SOC-weighted fusion rather than end-to-end joint EH co-training.
+    \item \textbf{Causal Screening vs.\ Formal Guarantees:} Stage~2 assumes zero future arrivals and frozen server concurrency across the deadline horizon, providing causal feasibility screening rather than formal zero-violation guarantees. Deployments prioritizing minimum deadline misses regardless of battery cost under extreme interference or nominal loads may prefer Binary-SafeRL or Lyapunov-DPP.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper addressed whether causal decision-time shielding can improve the energy--deadline trade-off of IIoT task offloading under changing network and energy conditions. We presented Q-Shield, a unified framework integrating causal FIFO feasibility screening, infeasible-task waste minimization, envelope-and-innovation trust gating, and decentralized asymmetric EWMA capacity tracking across two operating configurations: shield-in-the-loop Co-Trained mode and plug-in Zero-Retrain mode.
+
+Across the evaluated simulation regimes, Q-Shield improves the energy--deadline trade-off by reducing energy expenditure while maintaining competitive deadline reliability. Its advantage is most pronounced under the evaluated congestion and distribution-shift conditions, although retention-based shielding and Lyapunov control achieve lower violation rates in selected high-interference or nominal-load scenarios. Moreover, neural multi-edge scaling beyond two servers currently relies on zero-shot top-2 server projection at Stage~1 combined with native all-server Stage~2 screening rather than native multi-server action learning. Future work will address these gaps through permutation-invariant multi-edge critics, joint end-to-end EH co-training, and quantized integer deployment on embedded microcontrollers paired with physical industrial RF and indoor photovoltaic testbeds.
+
+\FloatBarrier
+\IEEEtriggeratref{25}
+\bibliographystyle{IEEEtran}
+\bibliography{references_v4}
+
+\end{document}

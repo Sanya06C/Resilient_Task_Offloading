@@ -1,0 +1,922 @@
+{
+  "seed_201": {
+    "seed": 201,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 148.74,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "b089b60065b772180ed5069f3f6baf14512b00802c26656fd9f404e4803cbe8f",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 414.79,
+        "j_per_completed": 0.7661,
+        "violation_pct": 9.39,
+        "wasted_ue_pct": 13.35,
+        "offload_pct": 56.58
+      },
+      "Medium": {
+        "ue_energy_j": 513.714,
+        "j_per_completed": 1.0181,
+        "violation_pct": 15.56,
+        "wasted_ue_pct": 17.82,
+        "offload_pct": 40.79
+      },
+      "High": {
+        "ue_energy_j": 502.764,
+        "j_per_completed": 1.1255,
+        "violation_pct": 25.24,
+        "wasted_ue_pct": 22.2,
+        "offload_pct": 29.46
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 439.633,
+        "j_per_completed": 1.2263,
+        "violation_pct": 40.01,
+        "wasted_ue_pct": 31.71,
+        "offload_pct": 14.65
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.10193,
+        "last_ue_j": 546.04,
+        "last_viol_pct": 31.1
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.34458,
+        "last_ue_j": 461.4,
+        "last_viol_pct": 8.38
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.10894,
+        "last_ue_j": 416.71,
+        "last_viol_pct": 5.29
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.06827,
+        "last_ue_j": 418.65,
+        "last_viol_pct": 4.82
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.10644,
+        "last_ue_j": 410.45,
+        "last_viol_pct": 3.18
+      }
+    ]
+  },
+  "seed_202": {
+    "seed": 202,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 150.24,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "314237e4d052f948f03eba0b4264752b58a5cb5529f2f2effb9e9020e832c2eb",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 422.033,
+        "j_per_completed": 0.7275,
+        "violation_pct": 2.92,
+        "wasted_ue_pct": 4.49,
+        "offload_pct": 46.75
+      },
+      "Medium": {
+        "ue_energy_j": 527.175,
+        "j_per_completed": 0.9944,
+        "violation_pct": 11.28,
+        "wasted_ue_pct": 12.23,
+        "offload_pct": 42.91
+      },
+      "High": {
+        "ue_energy_j": 542.151,
+        "j_per_completed": 1.1466,
+        "violation_pct": 20.87,
+        "wasted_ue_pct": 19.42,
+        "offload_pct": 36.16
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 534.551,
+        "j_per_completed": 1.296,
+        "violation_pct": 30.98,
+        "wasted_ue_pct": 26.15,
+        "offload_pct": 29.54
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.30327,
+        "last_ue_j": 521.81,
+        "last_viol_pct": 25.43
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.21578,
+        "last_ue_j": 442.39,
+        "last_viol_pct": 7.98
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.15397,
+        "last_ue_j": 506.59,
+        "last_viol_pct": 12.69
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.28745,
+        "last_ue_j": 526.61,
+        "last_viol_pct": 13.31
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.16992,
+        "last_ue_j": 472.89,
+        "last_viol_pct": 8.68
+      }
+    ]
+  },
+  "seed_203": {
+    "seed": 203,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 150.34,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "adfc6b7a74368223034ed32c29fd6411c5c61952c7dc5f935727523a9fc57112",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 414.111,
+        "j_per_completed": 0.7222,
+        "violation_pct": 4.04,
+        "wasted_ue_pct": 6.05,
+        "offload_pct": 73.48
+      },
+      "Medium": {
+        "ue_energy_j": 529.674,
+        "j_per_completed": 1.005,
+        "violation_pct": 11.8,
+        "wasted_ue_pct": 12.98,
+        "offload_pct": 54.09
+      },
+      "High": {
+        "ue_energy_j": 544.038,
+        "j_per_completed": 1.1531,
+        "violation_pct": 21.04,
+        "wasted_ue_pct": 19.61,
+        "offload_pct": 44.03
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 537.266,
+        "j_per_completed": 1.292,
+        "violation_pct": 30.41,
+        "wasted_ue_pct": 27.13,
+        "offload_pct": 34.79
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.29013,
+        "last_ue_j": 522.61,
+        "last_viol_pct": 21.88
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.22962,
+        "last_ue_j": 540.27,
+        "last_viol_pct": 29.57
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.31916,
+        "last_ue_j": 499.74,
+        "last_viol_pct": 8.03
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.4789,
+        "last_ue_j": 502.79,
+        "last_viol_pct": 20.29
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 0.70179,
+        "last_ue_j": 469.23,
+        "last_viol_pct": 6.56
+      }
+    ]
+  },
+  "seed_204": {
+    "seed": 204,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 147.91,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "90d548fea302e4481919ef46004e91e598c18e36b6f59ae8c13e07e588348790",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 415.5,
+        "j_per_completed": 0.7288,
+        "violation_pct": 4.59,
+        "wasted_ue_pct": 6.53,
+        "offload_pct": 55.18
+      },
+      "Medium": {
+        "ue_energy_j": 523.486,
+        "j_per_completed": 1.0188,
+        "violation_pct": 14.01,
+        "wasted_ue_pct": 16.93,
+        "offload_pct": 47.86
+      },
+      "High": {
+        "ue_energy_j": 537.574,
+        "j_per_completed": 1.1583,
+        "violation_pct": 22.33,
+        "wasted_ue_pct": 21.77,
+        "offload_pct": 39.66
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 519.738,
+        "j_per_completed": 1.2725,
+        "violation_pct": 31.65,
+        "wasted_ue_pct": 27.62,
+        "offload_pct": 29.13
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.50716,
+        "last_ue_j": 513.15,
+        "last_viol_pct": 21.52
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.64881,
+        "last_ue_j": 544.52,
+        "last_viol_pct": 32.71
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.09475,
+        "last_ue_j": 508.04,
+        "last_viol_pct": 16.72
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.56478,
+        "last_ue_j": 519.64,
+        "last_viol_pct": 13.54
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.41972,
+        "last_ue_j": 516.59,
+        "last_viol_pct": 22.52
+      }
+    ]
+  },
+  "seed_205": {
+    "seed": 205,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 148.2,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "95324ba8a7c2db093a318c701d1b547244282dc64b5ae2d50ef516450590c883",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 408.083,
+        "j_per_completed": 0.7071,
+        "violation_pct": 3.41,
+        "wasted_ue_pct": 5.08,
+        "offload_pct": 56.93
+      },
+      "Medium": {
+        "ue_energy_j": 511.008,
+        "j_per_completed": 0.9897,
+        "violation_pct": 13.6,
+        "wasted_ue_pct": 13.86,
+        "offload_pct": 45.37
+      },
+      "High": {
+        "ue_energy_j": 516.272,
+        "j_per_completed": 1.1322,
+        "violation_pct": 23.69,
+        "wasted_ue_pct": 20.21,
+        "offload_pct": 36.12
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 490.194,
+        "j_per_completed": 1.2543,
+        "violation_pct": 34.6,
+        "wasted_ue_pct": 27.19,
+        "offload_pct": 25.07
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.38115,
+        "last_ue_j": 571.13,
+        "last_viol_pct": 41.58
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.41563,
+        "last_ue_j": 400.24,
+        "last_viol_pct": 10.82
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.11104,
+        "last_ue_j": 533.7,
+        "last_viol_pct": 20.07
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.45756,
+        "last_ue_j": 541.96,
+        "last_viol_pct": 24.72
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.47688,
+        "last_ue_j": 529.15,
+        "last_viol_pct": 17.11
+      }
+    ]
+  },
+  "seed_206": {
+    "seed": 206,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 148.84,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "5502f8bb32ddcb0cfab935e45c928beb4fee6c75d06daa1411b7b92e0d8241ee",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 407.48,
+        "j_per_completed": 0.7085,
+        "violation_pct": 3.75,
+        "wasted_ue_pct": 5.62,
+        "offload_pct": 64.43
+      },
+      "Medium": {
+        "ue_energy_j": 524.134,
+        "j_per_completed": 0.9919,
+        "violation_pct": 11.57,
+        "wasted_ue_pct": 12.31,
+        "offload_pct": 51.35
+      },
+      "High": {
+        "ue_energy_j": 541.916,
+        "j_per_completed": 1.1469,
+        "violation_pct": 20.93,
+        "wasted_ue_pct": 19.03,
+        "offload_pct": 42.38
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 523.184,
+        "j_per_completed": 1.2706,
+        "violation_pct": 31.09,
+        "wasted_ue_pct": 25.58,
+        "offload_pct": 30.67
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 0.99873,
+        "last_ue_j": 425.5,
+        "last_viol_pct": 7.21
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.17783,
+        "last_ue_j": 403.63,
+        "last_viol_pct": 7.5
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.23332,
+        "last_ue_j": 457.15,
+        "last_viol_pct": 5.19
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.65683,
+        "last_ue_j": 435.15,
+        "last_viol_pct": 6.86
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.06715,
+        "last_ue_j": 541.89,
+        "last_viol_pct": 14.17
+      }
+    ]
+  },
+  "seed_207": {
+    "seed": 207,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 148.04,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "c2516f5369d8d95e625e746aac97a2c9cfe49dfb44eaff487ccb4d562e709842",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 409.247,
+        "j_per_completed": 0.708,
+        "violation_pct": 3.26,
+        "wasted_ue_pct": 4.84,
+        "offload_pct": 58.56
+      },
+      "Medium": {
+        "ue_energy_j": 517.632,
+        "j_per_completed": 0.9808,
+        "violation_pct": 11.68,
+        "wasted_ue_pct": 12.34,
+        "offload_pct": 44.93
+      },
+      "High": {
+        "ue_energy_j": 531.945,
+        "j_per_completed": 1.1348,
+        "violation_pct": 21.55,
+        "wasted_ue_pct": 20.07,
+        "offload_pct": 37.6
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 514.836,
+        "j_per_completed": 1.2572,
+        "violation_pct": 31.47,
+        "wasted_ue_pct": 26.65,
+        "offload_pct": 26.71
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.30567,
+        "last_ue_j": 579.6,
+        "last_viol_pct": 42.76
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.30975,
+        "last_ue_j": 455.09,
+        "last_viol_pct": 10.03
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.32707,
+        "last_ue_j": 534.34,
+        "last_viol_pct": 13.29
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 0.98331,
+        "last_ue_j": 466.04,
+        "last_viol_pct": 5.21
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.30509,
+        "last_ue_j": 422.4,
+        "last_viol_pct": 4.71
+      }
+    ]
+  },
+  "seed_208": {
+    "seed": 208,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 147.04,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "7950b9823ad1bf8eb57e6779a90d8fd4fe9ae5ef8ce49d952ad5bcd3256657cb",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 409.086,
+        "j_per_completed": 0.7132,
+        "violation_pct": 4.01,
+        "wasted_ue_pct": 5.6,
+        "offload_pct": 56.25
+      },
+      "Medium": {
+        "ue_energy_j": 515.62,
+        "j_per_completed": 0.9931,
+        "violation_pct": 13.11,
+        "wasted_ue_pct": 14.86,
+        "offload_pct": 49.47
+      },
+      "High": {
+        "ue_energy_j": 519.295,
+        "j_per_completed": 1.1399,
+        "violation_pct": 23.76,
+        "wasted_ue_pct": 23.0,
+        "offload_pct": 39.24
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 463.045,
+        "j_per_completed": 1.2292,
+        "violation_pct": 36.96,
+        "wasted_ue_pct": 29.55,
+        "offload_pct": 20.75
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.52753,
+        "last_ue_j": 541.63,
+        "last_viol_pct": 24.48
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.37119,
+        "last_ue_j": 487.19,
+        "last_viol_pct": 13.3
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.3322,
+        "last_ue_j": 483.92,
+        "last_viol_pct": 12.23
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.0279,
+        "last_ue_j": 416.62,
+        "last_viol_pct": 2.83
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 0.90231,
+        "last_ue_j": 492.72,
+        "last_viol_pct": 7.71
+      }
+    ]
+  },
+  "seed_209": {
+    "seed": 209,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 149.85,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "4451780244e063f65b633bff2ae8ffdea67ec60d235593b3df067fdcba5f4cdb",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 406.544,
+        "j_per_completed": 0.7136,
+        "violation_pct": 4.66,
+        "wasted_ue_pct": 6.82,
+        "offload_pct": 70.12
+      },
+      "Medium": {
+        "ue_energy_j": 522.877,
+        "j_per_completed": 0.9894,
+        "violation_pct": 11.56,
+        "wasted_ue_pct": 12.36,
+        "offload_pct": 46.43
+      },
+      "High": {
+        "ue_energy_j": 530.076,
+        "j_per_completed": 1.1293,
+        "violation_pct": 21.45,
+        "wasted_ue_pct": 19.31,
+        "offload_pct": 35.46
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 494.851,
+        "j_per_completed": 1.2541,
+        "violation_pct": 33.96,
+        "wasted_ue_pct": 26.75,
+        "offload_pct": 24.16
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.38406,
+        "last_ue_j": 444.77,
+        "last_viol_pct": 10.52
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.22142,
+        "last_ue_j": 563.54,
+        "last_viol_pct": 31.3
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.20811,
+        "last_ue_j": 510.2,
+        "last_viol_pct": 18.17
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.23695,
+        "last_ue_j": 514.33,
+        "last_viol_pct": 14.63
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.2032,
+        "last_ue_j": 516.23,
+        "last_viol_pct": 17.18
+      }
+    ]
+  },
+  "seed_210": {
+    "seed": 210,
+    "mode": "unshielded_aligned",
+    "trainer": "ShieldedNumpyD3QN",
+    "train_episodes": 250,
+    "total_gradient_steps": 8750,
+    "elapsed_seconds": 145.82,
+    "n_features": 9,
+    "hidden_units": 64,
+    "gamma_in": null,
+    "reward_formula": "-E_UE - 1.0*E_wasted - 3.5*I[viol] - 0.03*D",
+    "training_envelope": [
+      5.5,
+      14.5
+    ],
+    "feasible_masked_bootstrap": false,
+    "ewma_curriculum_fraction": 0.25,
+    "checkpoint_file": "stress_qeco_aligned.npz",
+    "checkpoint_sha256": "ffa7e5643d3d6c2ffb0df265e2249434d51055f9e6f112e639aa355870315591",
+    "validation_20ep": {
+      "Normal": {
+        "ue_energy_j": 406.525,
+        "j_per_completed": 0.7048,
+        "violation_pct": 3.47,
+        "wasted_ue_pct": 5.4,
+        "offload_pct": 62.46
+      },
+      "Medium": {
+        "ue_energy_j": 514.1,
+        "j_per_completed": 0.993,
+        "violation_pct": 13.36,
+        "wasted_ue_pct": 14.63,
+        "offload_pct": 41.86
+      },
+      "High": {
+        "ue_energy_j": 507.9,
+        "j_per_completed": 1.1177,
+        "violation_pct": 23.96,
+        "wasted_ue_pct": 21.3,
+        "offload_pct": 29.55
+      },
+      "Extreme_OOD": {
+        "ue_energy_j": 480.554,
+        "j_per_completed": 1.2236,
+        "violation_pct": 34.27,
+        "wasted_ue_pct": 27.92,
+        "offload_pct": 20.42
+      }
+    },
+    "milestones": [
+      {
+        "episode": 50,
+        "epsilon": 0.7511,
+        "grad_steps": 1750,
+        "loss": 1.37472,
+        "last_ue_j": 571.18,
+        "last_viol_pct": 41.11
+      },
+      {
+        "episode": 100,
+        "epsilon": 0.4971,
+        "grad_steps": 3500,
+        "loss": 1.20878,
+        "last_ue_j": 478.35,
+        "last_viol_pct": 13.19
+      },
+      {
+        "episode": 150,
+        "epsilon": 0.243,
+        "grad_steps": 5250,
+        "loss": 1.23191,
+        "last_ue_j": 553.61,
+        "last_viol_pct": 19.4
+      },
+      {
+        "episode": 200,
+        "epsilon": 0.05,
+        "grad_steps": 7000,
+        "loss": 1.18785,
+        "last_ue_j": 536.08,
+        "last_viol_pct": 25.09
+      },
+      {
+        "episode": 250,
+        "epsilon": 0.05,
+        "grad_steps": 8750,
+        "loss": 1.18606,
+        "last_ue_j": 424.11,
+        "last_viol_pct": 6.46
+      }
+    ]
+  }
+}

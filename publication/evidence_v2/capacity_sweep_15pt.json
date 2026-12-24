@@ -1,0 +1,795 @@
+{
+  "capacities": [
+    14.0,
+    13.0,
+    12.0,
+    11.0,
+    10.5,
+    10.0673400673,
+    9.5,
+    9.0,
+    8.48769868957287,
+    8.0,
+    7.5314861461,
+    7.0,
+    6.326878361484239,
+    5.5,
+    4.5
+  ],
+  "seeds": [
+    1101,
+    2202,
+    3303,
+    4404,
+    5505
+  ],
+  "episodes_per_seed": 10,
+  "elapsed_seconds": 298.93,
+  "sweep": [
+    {
+      "capacity": 14.0,
+      "Original_QECO": {
+        "ue_energy_j": 434.8179505449583,
+        "ue_energy_per_completed_task_j": 0.7797394491677354,
+        "deadline_violation_fraction": 0.07368701406504694,
+        "offloaded_fraction": 0.6399687933302088,
+        "wasted_ue_energy_fraction": 0.0863570702018088,
+        "matched_full_work_saving_fraction": 0.2669339251920654,
+        "matched_observed_saving_fraction": 0.27092547371509756
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 397.64769570427535,
+        "ue_energy_per_completed_task_j": 0.7094214939832686,
+        "deadline_violation_fraction": 0.06890071064467855,
+        "offloaded_fraction": 0.6319956873018022,
+        "wasted_ue_energy_fraction": 0.09746551133693811
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 411.540309458616,
+        "ue_energy_per_completed_task_j": 0.7121347591020978,
+        "deadline_violation_fraction": 0.03997931413526815,
+        "offloaded_fraction": 0.6023249959177398,
+        "wasted_ue_energy_fraction": 0.06098823254197346
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 397.4168562765017,
+        "ue_energy_per_completed_task_j": 0.6915656904237537,
+        "deadline_violation_fraction": 0.04540344059896488,
+        "offloaded_fraction": 0.6900033853464353,
+        "wasted_ue_energy_fraction": 0.0576961356838794,
+        "matched_full_work_saving_fraction": 0.3498688505104455,
+        "matched_observed_saving_fraction": 0.35196511019575905
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 399.38378102059824,
+        "ue_energy_per_completed_task_j": 0.692281717736527,
+        "deadline_violation_fraction": 0.04168209903326113,
+        "offloaded_fraction": 0.6429246494649912,
+        "wasted_ue_energy_fraction": 0.05483463410491847,
+        "matched_full_work_saving_fraction": 0.3535798308003324,
+        "matched_observed_saving_fraction": 0.355297779791922
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 399.38378102059824,
+        "ue_energy_per_completed_task_j": 0.692281717736527,
+        "deadline_violation_fraction": 0.04168209903326113,
+        "offloaded_fraction": 0.6429246494649912,
+        "wasted_ue_energy_fraction": 0.05483463410491847
+      }
+    },
+    {
+      "capacity": 13.0,
+      "Original_QECO": {
+        "ue_energy_j": 454.39099799443557,
+        "ue_energy_per_completed_task_j": 0.8314862930154163,
+        "deadline_violation_fraction": 0.09222117948988943,
+        "offloaded_fraction": 0.6253565236989116,
+        "wasted_ue_energy_fraction": 0.10621499548227917,
+        "matched_full_work_saving_fraction": 0.21393649654982066,
+        "matched_observed_saving_fraction": 0.22104370366898066
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 418.39346208698925,
+        "ue_energy_per_completed_task_j": 0.7583235872285037,
+        "deadline_violation_fraction": 0.08347175915760005,
+        "offloaded_fraction": 0.6178157738260783,
+        "wasted_ue_energy_fraction": 0.11980602298411595
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 432.0614868687597,
+        "ue_energy_per_completed_task_j": 0.7531641853326148,
+        "deadline_violation_fraction": 0.04703120300279615,
+        "offloaded_fraction": 0.5751995201225487,
+        "wasted_ue_energy_fraction": 0.07082861237920525
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 415.80390388536654,
+        "ue_energy_per_completed_task_j": 0.7309408219306507,
+        "deadline_violation_fraction": 0.055052925274733974,
+        "offloaded_fraction": 0.6324311681142494,
+        "wasted_ue_energy_fraction": 0.07032523667250015,
+        "matched_full_work_saving_fraction": 0.3154815571761881,
+        "matched_observed_saving_fraction": 0.31913682263396737
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 420.6763972031654,
+        "ue_energy_per_completed_task_j": 0.7325756719825188,
+        "deadline_violation_fraction": 0.04609727185905888,
+        "offloaded_fraction": 0.6102630042454013,
+        "wasted_ue_energy_fraction": 0.06012121823524761,
+        "matched_full_work_saving_fraction": 0.3133805545103658,
+        "matched_observed_saving_fraction": 0.31600492227489885
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 420.6442061514942,
+        "ue_energy_per_completed_task_j": 0.7325701304796106,
+        "deadline_violation_fraction": 0.04616422867191459,
+        "offloaded_fraction": 0.6104270540112422,
+        "wasted_ue_energy_fraction": 0.060200719971765425
+      }
+    },
+    {
+      "capacity": 12.0,
+      "Original_QECO": {
+        "ue_energy_j": 476.92479898706176,
+        "ue_energy_per_completed_task_j": 0.8891978008854122,
+        "deadline_violation_fraction": 0.10902614644008898,
+        "offloaded_fraction": 0.6105791179728671,
+        "wasted_ue_energy_fraction": 0.12404548876848383,
+        "matched_full_work_saving_fraction": 0.14890116110854448,
+        "matched_observed_saving_fraction": 0.1606948357721944
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 440.638236930139,
+        "ue_energy_per_completed_task_j": 0.8093010111520572,
+        "deadline_violation_fraction": 0.09557094602765852,
+        "offloaded_fraction": 0.6017590954812277,
+        "wasted_ue_energy_fraction": 0.13283523656213178
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 453.6227576218098,
+        "ue_energy_per_completed_task_j": 0.7987470917030034,
+        "deadline_violation_fraction": 0.056553800660199514,
+        "offloaded_fraction": 0.5559870923940566,
+        "wasted_ue_energy_fraction": 0.08227221048985968
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 437.256801829927,
+        "ue_energy_per_completed_task_j": 0.7754902004912558,
+        "deadline_violation_fraction": 0.06338598630072391,
+        "offloaded_fraction": 0.602393371779363,
+        "wasted_ue_energy_fraction": 0.07891262745286286,
+        "matched_full_work_saving_fraction": 0.26298817518256645,
+        "matched_observed_saving_fraction": 0.26889055368312714
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 443.32854430313245,
+        "ue_energy_per_completed_task_j": 0.7732345383686489,
+        "deadline_violation_fraction": 0.04759529290773051,
+        "offloaded_fraction": 0.5787563740773289,
+        "wasted_ue_energy_fraction": 0.05930953183587355,
+        "matched_full_work_saving_fraction": 0.262999986231729,
+        "matched_observed_saving_fraction": 0.26761442408703584
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 443.33360669398087,
+        "ue_energy_per_completed_task_j": 0.7732154401615768,
+        "deadline_violation_fraction": 0.04756201349813237,
+        "offloaded_fraction": 0.5787902839635489,
+        "wasted_ue_energy_fraction": 0.05920224432526394
+      }
+    },
+    {
+      "capacity": 11.0,
+      "Original_QECO": {
+        "ue_energy_j": 500.10951780463193,
+        "ue_energy_per_completed_task_j": 0.9630176347425212,
+        "deadline_violation_fraction": 0.13733506439560245,
+        "offloaded_fraction": 0.5977469909652766,
+        "wasted_ue_energy_fraction": 0.1547884659188092,
+        "matched_full_work_saving_fraction": 0.07413971400815544,
+        "matched_observed_saving_fraction": 0.0969279013193686
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 464.5646382288939,
+        "ue_energy_per_completed_task_j": 0.8634330264160675,
+        "deadline_violation_fraction": 0.10618902970662822,
+        "offloaded_fraction": 0.5803656074295315,
+        "wasted_ue_energy_fraction": 0.1447242779127521
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 475.2380043096135,
+        "ue_energy_per_completed_task_j": 0.8508581258701147,
+        "deadline_violation_fraction": 0.07209687165013938,
+        "offloaded_fraction": 0.5348060515732225,
+        "wasted_ue_energy_fraction": 0.09978312721899314
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 460.54470258786785,
+        "ue_energy_per_completed_task_j": 0.8264408029885111,
+        "deadline_violation_fraction": 0.07428415437609807,
+        "offloaded_fraction": 0.5715342754146312,
+        "wasted_ue_energy_fraction": 0.08964207446796243,
+        "matched_full_work_saving_fraction": 0.19836530637012315,
+        "matched_observed_saving_fraction": 0.20887404069455764
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 465.07856937220157,
+        "ue_energy_per_completed_task_j": 0.8211440474334157,
+        "deadline_violation_fraction": 0.059163009242248446,
+        "offloaded_fraction": 0.5413814471263357,
+        "wasted_ue_energy_fraction": 0.07207417581054268,
+        "matched_full_work_saving_fraction": 0.20279016704217695,
+        "matched_observed_saving_fraction": 0.21114214648117474
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 465.06710813567923,
+        "ue_energy_per_completed_task_j": 0.8210365171810825,
+        "deadline_violation_fraction": 0.05906291607796512,
+        "offloaded_fraction": 0.5418788144758552,
+        "wasted_ue_energy_fraction": 0.07195761865151008
+      }
+    },
+    {
+      "capacity": 10.5,
+      "Original_QECO": {
+        "ue_energy_j": 512.1999576354149,
+        "ue_energy_per_completed_task_j": 1.0067665921489006,
+        "deadline_violation_fraction": 0.1548751078189315,
+        "offloaded_fraction": 0.5899731860865465,
+        "wasted_ue_energy_fraction": 0.17432739543672646,
+        "matched_full_work_saving_fraction": 0.030643764369865822,
+        "matched_observed_saving_fraction": 0.061234674096453355
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 476.96618726028737,
+        "ue_energy_per_completed_task_j": 0.8944941687055173,
+        "deadline_violation_fraction": 0.11419382046114337,
+        "offloaded_fraction": 0.5687397909169014,
+        "wasted_ue_energy_fraction": 0.1526984247839762
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 485.8700928986921,
+        "ue_energy_per_completed_task_j": 0.8765197107545344,
+        "deadline_violation_fraction": 0.07910351238470911,
+        "offloaded_fraction": 0.522956364003247,
+        "wasted_ue_energy_fraction": 0.10529404977228111
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 473.2025143282186,
+        "ue_energy_per_completed_task_j": 0.8492250077040907,
+        "deadline_violation_fraction": 0.07437902295785795,
+        "offloaded_fraction": 0.5341241044818336,
+        "wasted_ue_energy_fraction": 0.08830722323585746,
+        "matched_full_work_saving_fraction": 0.16512443756196193,
+        "matched_observed_saving_fraction": 0.17733220707821706
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 476.3009894267793,
+        "ue_energy_per_completed_task_j": 0.8455822647836884,
+        "deadline_violation_fraction": 0.0643024181279596,
+        "offloaded_fraction": 0.5232082673225442,
+        "wasted_ue_energy_fraction": 0.07686015642927321,
+        "matched_full_work_saving_fraction": 0.16854069938905875,
+        "matched_observed_saving_fraction": 0.17992904856457234
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 476.26990631285497,
+        "ue_energy_per_completed_task_j": 0.8454986018775934,
+        "deadline_violation_fraction": 0.06426906263245616,
+        "offloaded_fraction": 0.5237412077304328,
+        "wasted_ue_energy_fraction": 0.07671353807483036
+      }
+    },
+    {
+      "capacity": 10.0673400673,
+      "Original_QECO": {
+        "ue_energy_j": 523.1140890412853,
+        "ue_energy_per_completed_task_j": 1.0405234482836176,
+        "deadline_violation_fraction": 0.16487384697871071,
+        "offloaded_fraction": 0.584026083905121,
+        "wasted_ue_energy_fraction": 0.1846326428625465,
+        "matched_full_work_saving_fraction": -0.009006861269994237,
+        "matched_observed_saving_fraction": 0.029555918671348193
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 484.8655747626377,
+        "ue_energy_per_completed_task_j": 0.8728225929148739,
+        "deadline_violation_fraction": 0.07719313650917584,
+        "offloaded_fraction": 0.3851704001995711,
+        "wasted_ue_energy_fraction": 0.09050305967576608
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 494.9401434947016,
+        "ue_energy_per_completed_task_j": 0.8996590953017481,
+        "deadline_violation_fraction": 0.08600647636992756,
+        "offloaded_fraction": 0.5140578860183181,
+        "wasted_ue_energy_fraction": 0.11107996499101898
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 483.2461985037843,
+        "ue_energy_per_completed_task_j": 0.8666244102845309,
+        "deadline_violation_fraction": 0.07371158538013697,
+        "offloaded_fraction": 0.4929938575471365,
+        "wasted_ue_energy_fraction": 0.08334961266797376,
+        "matched_full_work_saving_fraction": 0.139652229624371,
+        "matched_observed_saving_fraction": 0.15360681862433723
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 486.52692268627897,
+        "ue_energy_per_completed_task_j": 0.867781310504219,
+        "deadline_violation_fraction": 0.06865640152486993,
+        "offloaded_fraction": 0.5086238049468579,
+        "wasted_ue_energy_fraction": 0.07973497387567638,
+        "matched_full_work_saving_fraction": 0.13366302955399958,
+        "matched_observed_saving_fraction": 0.14830275472809523
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 486.5520158181518,
+        "ue_energy_per_completed_task_j": 0.8681354728030357,
+        "deadline_violation_fraction": 0.06898611087315518,
+        "offloaded_fraction": 0.5090896454837202,
+        "wasted_ue_energy_fraction": 0.0802855535267233
+      }
+    },
+    {
+      "capacity": 9.5,
+      "Original_QECO": {
+        "ue_energy_j": 537.2767749409277,
+        "ue_energy_per_completed_task_j": 1.1031002235826863,
+        "deadline_violation_fraction": 0.19087049146354632,
+        "offloaded_fraction": 0.575446143663516,
+        "wasted_ue_energy_fraction": 0.21500661273348953,
+        "matched_full_work_saving_fraction": -0.0688490754367174,
+        "matched_observed_saving_fraction": -0.013659808026786546
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 494.555893836685,
+        "ue_energy_per_completed_task_j": 0.9038039904126549,
+        "deadline_violation_fraction": 0.09101367424332167,
+        "offloaded_fraction": 0.37663812768191696,
+        "wasted_ue_energy_fraction": 0.10523865224827603
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 506.500419256894,
+        "ue_energy_per_completed_task_j": 0.93543748527111,
+        "deadline_violation_fraction": 0.10042507105269968,
+        "offloaded_fraction": 0.49761160690288486,
+        "wasted_ue_energy_fraction": 0.12718170956268704
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 492.01106740644366,
+        "ue_energy_per_completed_task_j": 0.8862633750842253,
+        "deadline_violation_fraction": 0.07780021468712642,
+        "offloaded_fraction": 0.395244052028505,
+        "wasted_ue_energy_fraction": 0.08078575093472434,
+        "matched_full_work_saving_fraction": 0.116107188448112,
+        "matched_observed_saving_fraction": 0.13926356192387207
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 499.11316523761025,
+        "ue_energy_per_completed_task_j": 0.9018914622870368,
+        "deadline_violation_fraction": 0.08067732543230297,
+        "offloaded_fraction": 0.487321078959822,
+        "wasted_ue_energy_fraction": 0.09168576958887376,
+        "matched_full_work_saving_fraction": 0.0846359875255543,
+        "matched_observed_saving_fraction": 0.10422556111315884
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 499.10250035233787,
+        "ue_energy_per_completed_task_j": 0.9020674506548099,
+        "deadline_violation_fraction": 0.08087631124936452,
+        "offloaded_fraction": 0.4879518523693555,
+        "wasted_ue_energy_fraction": 0.09202006523944972
+      }
+    },
+    {
+      "capacity": 9.0,
+      "Original_QECO": {
+        "ue_energy_j": 550.4515572394333,
+        "ue_energy_per_completed_task_j": 1.1616161877519064,
+        "deadline_violation_fraction": 0.2127623772996215,
+        "offloaded_fraction": 0.569572394020607,
+        "wasted_ue_energy_fraction": 0.23876628844669354,
+        "matched_full_work_saving_fraction": -0.12713351639051523,
+        "matched_observed_saving_fraction": -0.05391805194580277
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 503.4085438571686,
+        "ue_energy_per_completed_task_j": 0.9346217150102547,
+        "deadline_violation_fraction": 0.1052266051069625,
+        "offloaded_fraction": 0.36866540867643305,
+        "wasted_ue_energy_fraction": 0.11919275087972492
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 516.7525401959624,
+        "ue_energy_per_completed_task_j": 0.9697380018211683,
+        "deadline_violation_fraction": 0.11467291893164615,
+        "offloaded_fraction": 0.48474010848363014,
+        "wasted_ue_energy_fraction": 0.14174461616071454
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 500.8506992683516,
+        "ue_energy_per_completed_task_j": 0.9126101415760169,
+        "deadline_violation_fraction": 0.08832280797317076,
+        "offloaded_fraction": 0.3784012782572379,
+        "wasted_ue_energy_fraction": 0.08908729476133856,
+        "matched_full_work_saving_fraction": 0.06628317305560671,
+        "matched_observed_saving_fraction": 0.09546966952769631
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 509.25113768120525,
+        "ue_energy_per_completed_task_j": 0.9310159749069973,
+        "deadline_violation_fraction": 0.09133804713176508,
+        "offloaded_fraction": 0.46478137424741217,
+        "wasted_ue_energy_fraction": 0.1009945675498419,
+        "matched_full_work_saving_fraction": 0.03620250866188886,
+        "matched_observed_saving_fraction": 0.06127611482420048
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 509.2597174861404,
+        "ue_energy_per_completed_task_j": 0.9314034841907397,
+        "deadline_violation_fraction": 0.09170320662749509,
+        "offloaded_fraction": 0.4654448593369409,
+        "wasted_ue_energy_fraction": 0.10154634919263986
+      }
+    },
+    {
+      "capacity": 8.48769868957287,
+      "Original_QECO": {
+        "ue_energy_j": 562.3939185248695,
+        "ue_energy_per_completed_task_j": 1.2321770726468895,
+        "deadline_violation_fraction": 0.24174827329976725,
+        "offloaded_fraction": 0.5642232038725407,
+        "wasted_ue_energy_fraction": 0.2741004845336662,
+        "matched_full_work_saving_fraction": -0.19299851036417476,
+        "matched_observed_saving_fraction": -0.09185150951473053
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 511.6029623533938,
+        "ue_energy_per_completed_task_j": 0.9688199775748292,
+        "deadline_violation_fraction": 0.12277152935281226,
+        "offloaded_fraction": 0.3578009750294432,
+        "wasted_ue_energy_fraction": 0.13796053379568948
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 525.5788863867377,
+        "ue_energy_per_completed_task_j": 1.003358874614504,
+        "deadline_violation_fraction": 0.1297524634585736,
+        "offloaded_fraction": 0.4719586574764668,
+        "wasted_ue_energy_fraction": 0.1561551898562028
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 508.8428036021186,
+        "ue_energy_per_completed_task_j": 0.9447798487382219,
+        "deadline_violation_fraction": 0.10529781847379889,
+        "offloaded_fraction": 0.36946588533100977,
+        "wasted_ue_energy_fraction": 0.10727090264180136,
+        "matched_full_work_saving_fraction": 0.008286565574003734,
+        "matched_observed_saving_fraction": 0.04877107462407837
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 518.5583837769627,
+        "ue_energy_per_completed_task_j": 0.960273556430377,
+        "deadline_violation_fraction": 0.10290048294510035,
+        "offloaded_fraction": 0.43894167470172896,
+        "wasted_ue_energy_fraction": 0.10914563421282461,
+        "matched_full_work_saving_fraction": -0.020200760292522758,
+        "matched_observed_saving_fraction": 0.015548251569396343
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 518.6217423624722,
+        "ue_energy_per_completed_task_j": 0.9607449478780051,
+        "deadline_violation_fraction": 0.10323221316470206,
+        "offloaded_fraction": 0.43960731038185824,
+        "wasted_ue_energy_fraction": 0.10971830919847707
+      }
+    },
+    {
+      "capacity": 8.0,
+      "Original_QECO": {
+        "ue_energy_j": 574.5546080921264,
+        "ue_energy_per_completed_task_j": 1.300573786584075,
+        "deadline_violation_fraction": 0.2661255501686206,
+        "offloaded_fraction": 0.5582079555707115,
+        "wasted_ue_energy_fraction": 0.30285560964652697,
+        "matched_full_work_saving_fraction": -0.2642158043378381,
+        "matched_observed_saving_fraction": -0.1312422165039196
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 519.253944604354,
+        "ue_energy_per_completed_task_j": 1.0051160322178514,
+        "deadline_violation_fraction": 0.14180426737497892,
+        "offloaded_fraction": 0.3457425020973776,
+        "wasted_ue_energy_fraction": 0.1585386139267327
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 532.4071570818451,
+        "ue_energy_per_completed_task_j": 1.0397996957411577,
+        "deadline_violation_fraction": 0.1493268403138313,
+        "offloaded_fraction": 0.4552103928184289,
+        "wasted_ue_energy_fraction": 0.1774776132857422
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 516.0593630006138,
+        "ue_energy_per_completed_task_j": 0.9773111752333694,
+        "deadline_violation_fraction": 0.12280209867773632,
+        "offloaded_fraction": 0.354818796584555,
+        "wasted_ue_energy_fraction": 0.126174809000625,
+        "matched_full_work_saving_fraction": -0.05469434835619795,
+        "matched_observed_saving_fraction": -0.0039039822986016715
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 526.2987571764927,
+        "ue_energy_per_completed_task_j": 0.9942283350857954,
+        "deadline_violation_fraction": 0.12060971387511525,
+        "offloaded_fraction": 0.4148002468844303,
+        "wasted_ue_energy_fraction": 0.12947292771866747,
+        "matched_full_work_saving_fraction": -0.08168801709605797,
+        "matched_observed_saving_fraction": -0.03711392138389184
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 526.5416614666404,
+        "ue_energy_per_completed_task_j": 0.9954878914023428,
+        "deadline_violation_fraction": 0.12130526655129818,
+        "offloaded_fraction": 0.415663667870116,
+        "wasted_ue_energy_fraction": 0.13055499899554396
+      }
+    },
+    {
+      "capacity": 7.5314861461,
+      "Original_QECO": {
+        "ue_energy_j": 587.1223772638257,
+        "ue_energy_per_completed_task_j": 1.3866424976472531,
+        "deadline_violation_fraction": 0.29654769373337647,
+        "offloaded_fraction": 0.5515229752088919,
+        "wasted_ue_energy_fraction": 0.3437906704020218,
+        "matched_full_work_saving_fraction": -0.34303284754284713,
+        "matched_observed_saving_fraction": -0.1725990459367499
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 526.4450725585887,
+        "ue_energy_per_completed_task_j": 1.0515529633606882,
+        "deadline_violation_fraction": 0.1683488448290884,
+        "offloaded_fraction": 0.23789695790105636,
+        "wasted_ue_energy_fraction": 0.1649046727392219
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 537.2849140683468,
+        "ue_energy_per_completed_task_j": 1.0713528386811144,
+        "deadline_violation_fraction": 0.16682961912386637,
+        "offloaded_fraction": 0.43875151311384986,
+        "wasted_ue_energy_fraction": 0.1913935404722838
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 522.8259760148778,
+        "ue_energy_per_completed_task_j": 1.0201149192325754,
+        "deadline_violation_fraction": 0.1486226487380678,
+        "offloaded_fraction": 0.30813757889330695,
+        "wasted_ue_energy_fraction": 0.14945739748286918,
+        "matched_full_work_saving_fraction": -0.1532877711997839,
+        "matched_observed_saving_fraction": -0.08704932698275303
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 530.2078899526341,
+        "ue_energy_per_completed_task_j": 1.0272558659561328,
+        "deadline_violation_fraction": 0.14256027359376666,
+        "offloaded_fraction": 0.39231295803078026,
+        "wasted_ue_energy_fraction": 0.15116554759879086,
+        "matched_full_work_saving_fraction": -0.14658142806355423,
+        "matched_observed_saving_fraction": -0.0874933827630601
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 530.3781829229927,
+        "ue_energy_per_completed_task_j": 1.0282663721614058,
+        "deadline_violation_fraction": 0.14312443224544472,
+        "offloaded_fraction": 0.39301244765847027,
+        "wasted_ue_energy_fraction": 0.15223057887832622
+      }
+    },
+    {
+      "capacity": 7.0,
+      "Original_QECO": {
+        "ue_energy_j": 599.2337260450427,
+        "ue_energy_per_completed_task_j": 1.4901029203740355,
+        "deadline_violation_fraction": 0.33188987020117156,
+        "offloaded_fraction": 0.5444815594307195,
+        "wasted_ue_energy_fraction": 0.39463060783507586,
+        "matched_full_work_saving_fraction": -0.4418426267052514,
+        "matched_observed_saving_fraction": -0.21321322876888704
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 520.5303069848726,
+        "ue_energy_per_completed_task_j": 1.082362989075722,
+        "deadline_violation_fraction": 0.20111295790401576,
+        "offloaded_fraction": 0.22281223533879171,
+        "wasted_ue_energy_fraction": 0.1918149571207254
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 539.0593270265614,
+        "ue_energy_per_completed_task_j": 1.1053688071356431,
+        "deadline_violation_fraction": 0.189813171496866,
+        "offloaded_fraction": 0.4172838398470458,
+        "wasted_ue_energy_fraction": 0.20785827743078
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 519.0279003639705,
+        "ue_energy_per_completed_task_j": 1.0597538105417046,
+        "deadline_violation_fraction": 0.18643061745128037,
+        "offloaded_fraction": 0.23662922933417802,
+        "wasted_ue_energy_fraction": 0.16971993889302112,
+        "matched_full_work_saving_fraction": -0.32078581463869976,
+        "matched_observed_saving_fraction": -0.218216623261348
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 529.9201972579538,
+        "ue_energy_per_completed_task_j": 1.0596512203774853,
+        "deadline_violation_fraction": 0.16924338842569003,
+        "offloaded_fraction": 0.36325733561259765,
+        "wasted_ue_energy_fraction": 0.16973003687738464,
+        "matched_full_work_saving_fraction": -0.23307088040908477,
+        "matched_observed_saving_fraction": -0.15856921546322417
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 530.235272528712,
+        "ue_energy_per_completed_task_j": 1.060323668127896,
+        "deadline_violation_fraction": 0.1692763660747802,
+        "offloaded_fraction": 0.36408831549794396,
+        "wasted_ue_energy_fraction": 0.17004640480883262
+      }
+    },
+    {
+      "capacity": 6.326878361484239,
+      "Original_QECO": {
+        "ue_energy_j": 614.0270209017252,
+        "ue_energy_per_completed_task_j": 1.623318944305359,
+        "deadline_violation_fraction": 0.3714863899375445,
+        "offloaded_fraction": 0.5373684166822827,
+        "wasted_ue_energy_fraction": 0.44706399530042296,
+        "matched_full_work_saving_fraction": -0.5906059247055776,
+        "matched_observed_saving_fraction": -0.2645006078925919
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 508.63823532821317,
+        "ue_energy_per_completed_task_j": 1.1122658472585278,
+        "deadline_violation_fraction": 0.24034793978180785,
+        "offloaded_fraction": 0.20032423716915035,
+        "wasted_ue_energy_fraction": 0.21623299110014416
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 537.5715736221748,
+        "ue_energy_per_completed_task_j": 1.1450212151018515,
+        "deadline_violation_fraction": 0.22007487792677166,
+        "offloaded_fraction": 0.3826188818513998,
+        "wasted_ue_energy_fraction": 0.22650851514500198
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 507.2580240821746,
+        "ue_energy_per_completed_task_j": 1.0914917761749763,
+        "deadline_violation_fraction": 0.22798991323316709,
+        "offloaded_fraction": 0.2138441398462084,
+        "wasted_ue_energy_fraction": 0.19984114429913638,
+        "matched_full_work_saving_fraction": -0.4617057917106422,
+        "matched_observed_saving_fraction": -0.32643323367201693
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 525.8417593751616,
+        "ue_energy_per_completed_task_j": 1.099855311257986,
+        "deadline_violation_fraction": 0.20575285245631844,
+        "offloaded_fraction": 0.32397498055793983,
+        "wasted_ue_energy_fraction": 0.19323492271704085,
+        "matched_full_work_saving_fraction": -0.36649653876596666,
+        "matched_observed_saving_fraction": -0.2659531567736399
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 526.2131303871416,
+        "ue_energy_per_completed_task_j": 1.1013773634014628,
+        "deadline_violation_fraction": 0.2062842256473764,
+        "offloaded_fraction": 0.3248738338491046,
+        "wasted_ue_energy_fraction": 0.19495448997330245
+      }
+    },
+    {
+      "capacity": 5.5,
+      "Original_QECO": {
+        "ue_energy_j": 630.7632743539486,
+        "ue_energy_per_completed_task_j": 1.7983643212607938,
+        "deadline_violation_fraction": 0.41724549361713403,
+        "offloaded_fraction": 0.5268043403636631,
+        "wasted_ue_energy_fraction": 0.5023997409893461,
+        "matched_full_work_saving_fraction": -0.8317143714549884,
+        "matched_observed_saving_fraction": -0.32815931936681497
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 490.95224031244345,
+        "ue_energy_per_completed_task_j": 1.1498753562909276,
+        "deadline_violation_fraction": 0.2907018648655299,
+        "offloaded_fraction": 0.16969091018772198,
+        "wasted_ue_energy_fraction": 0.24811972747269184
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 529.8305275207997,
+        "ue_energy_per_completed_task_j": 1.1954015677492762,
+        "deadline_violation_fraction": 0.263691611786469,
+        "offloaded_fraction": 0.3383912813198623,
+        "wasted_ue_energy_fraction": 0.25287463512097874
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 490.9471982409731,
+        "ue_energy_per_completed_task_j": 1.1315961115855226,
+        "deadline_violation_fraction": 0.27924158513190156,
+        "offloaded_fraction": 0.1827127167780398,
+        "wasted_ue_energy_fraction": 0.23574158100929452,
+        "matched_full_work_saving_fraction": -0.6807575448818453,
+        "matched_observed_saving_fraction": -0.5060082874626292
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 506.8043480381546,
+        "ue_energy_per_completed_task_j": 1.143721270260049,
+        "deadline_violation_fraction": 0.2638566839204993,
+        "offloaded_fraction": 0.25684813669093476,
+        "wasted_ue_energy_fraction": 0.22821708876460084,
+        "matched_full_work_saving_fraction": -0.6163169504075818,
+        "matched_observed_saving_fraction": -0.4615616155072809
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 507.7553322256243,
+        "ue_energy_per_completed_task_j": 1.1457103120264183,
+        "deadline_violation_fraction": 0.26375744690744035,
+        "offloaded_fraction": 0.258477847720109,
+        "wasted_ue_energy_fraction": 0.2294114923074372
+      }
+    },
+    {
+      "capacity": 4.5,
+      "Original_QECO": {
+        "ue_energy_j": 647.5571890215905,
+        "ue_energy_per_completed_task_j": 2.0007066754373533,
+        "deadline_violation_fraction": 0.4622649103028964,
+        "offloaded_fraction": 0.5166364190337756,
+        "wasted_ue_energy_fraction": 0.5567181104977722,
+        "matched_full_work_saving_fraction": -1.2323406041902953,
+        "matched_observed_saving_fraction": -0.39607940329266855
+      },
+      "Greedy_Rule": {
+        "ue_energy_j": 465.0656566257392,
+        "ue_energy_per_completed_task_j": 1.198091885015063,
+        "deadline_violation_fraction": 0.3550796662049733,
+        "offloaded_fraction": 0.12946843784591813,
+        "wasted_ue_energy_fraction": 0.29603584662634486
+      },
+      "Stress_QECO": {
+        "ue_energy_j": 510.1402153262716,
+        "ue_energy_per_completed_task_j": 1.2601990048872458,
+        "deadline_violation_fraction": 0.32767270026698286,
+        "offloaded_fraction": 0.27606641990615455,
+        "wasted_ue_energy_fraction": 0.3012819243089698
+      },
+      "Q_Shield_Full": {
+        "ue_energy_j": 466.06261297058444,
+        "ue_energy_per_completed_task_j": 1.1846596951530102,
+        "deadline_violation_fraction": 0.3463789775176268,
+        "offloaded_fraction": 0.13983191116684773,
+        "wasted_ue_energy_fraction": 0.2876645473427889,
+        "matched_full_work_saving_fraction": -1.0616944228461875,
+        "matched_observed_saving_fraction": -0.8070461565732266
+      },
+      "Q_Shield_CoTrained": {
+        "ue_energy_j": 466.06684954678565,
+        "ue_energy_per_completed_task_j": 1.186108328309204,
+        "deadline_violation_fraction": 0.34717614144462416,
+        "offloaded_fraction": 0.13979852218521166,
+        "wasted_ue_energy_fraction": 0.28984714812873474,
+        "matched_full_work_saving_fraction": -1.0615628082847597,
+        "matched_observed_saving_fraction": -0.8070828590483139
+      },
+      "Q_Shield_CoTrained_Online": {
+        "ue_energy_j": 467.7487624073734,
+        "ue_energy_per_completed_task_j": 1.1902609717925394,
+        "deadline_violation_fraction": 0.347111033461861,
+        "offloaded_fraction": 0.1423557383231146,
+        "wasted_ue_energy_fraction": 0.29183841746188344
+      }
+    }
+  ]
+}

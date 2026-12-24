@@ -1,0 +1,66 @@
+{
+  "host_info": {
+    "python_version": "3.14.11",
+    "numpy_version": "2.5.5",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "openblas_num_threads": "1"
+  },
+  "model_footprints": {
+    "CoTrained_QShield_and_StressQECO": {
+      "params": 5060,
+      "macs": 4928,
+      "float32_bytes": 20240,
+      "float32_kib": 19.77,
+      "int8_projected_bytes": 5060
+    },
+    "EH_QECO_v3": {
+      "params": 3124,
+      "macs": 3024,
+      "float32_bytes": 12496,
+      "float32_kib": 12.2,
+      "int8_projected_bytes": 3124
+    },
+    "Original_QECO_per_UE": {
+      "params": 2884,
+      "float32_bytes": 11536,
+      "float32_kib": 11.27
+    },
+    "Original_QECO_20UE_total": {
+      "params": 57680,
+      "float32_bytes": 230720,
+      "float32_kib": 225.31
+    },
+    "Stage2_FIFO_plus_EWMA_scratch_bytes_est": 512
+  },
+  "single_thread_cpu_latency_ms": {
+    "FastDuelingMLP_q_values": {
+      "n_iters": 10000,
+      "mean_ms": 0.01167,
+      "median_ms": 0.0101,
+      "p95_ms": 0.0173,
+      "p99_ms": 0.0215
+    },
+    "QShieldSelector_select": {
+      "n_iters": 10000,
+      "mean_ms": 0.06715,
+      "median_ms": 0.0498,
+      "p95_ms": 0.069,
+      "p99_ms": 0.14911
+    },
+    "CoTrained_end_to_end": {
+      "n_iters": 10000,
+      "mean_ms": 0.07601,
+      "median_ms": 0.0699,
+      "p95_ms": 0.0908,
+      "p99_ms": 0.1968
+    },
+    "ZeroRetrain_end_to_end": {
+      "n_iters": 10000,
+      "mean_ms": 0.18707,
+      "median_ms": 0.1663,
+      "p95_ms": 0.31601,
+      "p99_ms": 0.52183
+    }
+  }
+}

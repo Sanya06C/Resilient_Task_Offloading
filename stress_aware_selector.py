@@ -227,7 +227,7 @@ class StressAwareSelector:
         tx_energy = float(env.ue_p_tran * tx_seconds)
         result = {
             "action": action,
-            "action_name": self.ACTION_NAMES[action],
+            "action_name": self.ACTION_NAMES.get(action, f"edge_{edge}"),
             "tx_energy": tx_energy,
             "idle_energy": float("inf"),
             "ue_energy": float("inf"),

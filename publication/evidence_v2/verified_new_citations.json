@@ -1,0 +1,162 @@
+[
+  {
+    "doi": "10.1609/aaai.v32i1.11797",
+    "year": 2018,
+    "journal": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "volume": "32",
+    "issue": "1",
+    "page": "",
+    "title": "Safe Reinforcement Learning via Shielding",
+    "authors": "Alshiekh, Mohammed, Bloem, Roderick, Ehlers, R\u00fcdiger, K\u00f6nighofer, Bettina, Niekum, Scott, Topcu, Ufuk"
+  },
+  {
+    "doi": "10.1109/TMC.2019.2928811",
+    "year": 2020,
+    "journal": "IEEE Transactions on Mobile Computing",
+    "volume": "19",
+    "issue": "11",
+    "page": "2581-2593",
+    "title": "Deep Reinforcement Learning for Online Computation Offloading in Wireless Powered Mobile-Edge Computing Networks",
+    "authors": "Huang, Liang, Bi, Suzhi, Zhang, Ying-Jun Angela"
+  },
+  {
+    "doi": "10.1109/TWC.2021.3085319",
+    "year": 2021,
+    "journal": "IEEE Transactions on Wireless Communications",
+    "volume": "20",
+    "issue": "11",
+    "page": "7519-7537",
+    "title": "Lyapunov-Guided Deep Reinforcement Learning for Stable Online Computation Offloading in Mobile-Edge Computing Networks",
+    "authors": "Bi, Suzhi, Huang, Liang, Wang, Hui, Zhang, Ying-Jun Angela"
+  },
+  {
+    "doi": "10.1109/TPDS.2020.3014896",
+    "year": 2021,
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "32",
+    "issue": "1",
+    "page": "242-253",
+    "title": "Fast Adaptive Task Offloading in Edge Computing Based on Meta Reinforcement Learning",
+    "authors": "Wang, Jin, Hu, Jia, Min, Geyong, Zomaya, Albert Y., Georgalas, Nektarios"
+  },
+  {
+    "doi": "10.1109/JIOT.2024.3408157",
+    "year": 2024,
+    "journal": "IEEE Internet of Things Journal",
+    "volume": "11",
+    "issue": "22",
+    "page": "36002-36013",
+    "title": "Augmented Intelligence of Things for Priority-Aware Task Offloading in Vehicular Edge Computing",
+    "authors": "Wang, Xin, Lv, Jianhui, Slowik, Adam, Kim, Byung-Gyu, Parameshachari, B. D., Li, Keqin, Feng, Gang"
+  },
+  {
+    "doi": "10.1109/TNET.2022.3197669",
+    "year": 2023,
+    "journal": "IEEE/ACM Transactions on Networking",
+    "volume": "31",
+    "issue": "2",
+    "page": "695-709",
+    "title": "Online Learning for Rate-Adaptive Task Offloading Under Latency Constraints in Serverless Edge Computing",
+    "authors": "T\u00fct\u00fcnc\u00fco\u011flu, Feridun, Jo\u0161ilo, Sla\u0111ana, D\u00e1n, Gy\u00f6rgy"
+  },
+  {
+    "doi": "10.32604/cmes.2022.021394",
+    "year": 2023,
+    "journal": "Computer Modeling in Engineering &amp; Sciences",
+    "volume": "134",
+    "issue": "1",
+    "page": "35-88",
+    "title": "A Review of the Current Task Offloading Algorithms, Strategies and Approach in Edge Computing Systems",
+    "authors": "Acheampong, Abednego, Zhang, Yiwen, Xu, Xiaolong, Appiah Kumah, Daniel"
+  },
+  {
+    "doi": "10.1007/s10586-021-03268-6",
+    "year": 2021,
+    "journal": "Cluster Computing",
+    "volume": "24",
+    "issue": "4",
+    "page": "2735-2756",
+    "title": "Mobility-aware computational offloading in mobile edge networks: a survey",
+    "authors": "Zaman, Sardar Khaliq uz, Jehangiri, Ali Imran, Maqsood, Tahir, Ahmad, Zulfiqar, Umar, Arif Iqbal, Shuja, Junaid, Alanazi, Eisa, Alasmary, Waleed"
+  },
+  {
+    "doi": "10.26599/TST.2021.9010050",
+    "year": 2023,
+    "journal": "Tsinghua Science and Technology",
+    "volume": "28",
+    "issue": "3",
+    "page": "421-432",
+    "title": "Dynamic Task Offloading for Mobile Edge Computing with Hybrid Energy Supply",
+    "authors": "Chen, Ying, Zhao, Fengjun, Lu, Yangguang, Chen, Xin"
+  },
+  {
+    "doi": "10.3390/electronics11030383",
+    "year": 2022,
+    "journal": "Electronics",
+    "volume": "11",
+    "issue": "3",
+    "page": "383",
+    "title": "Requirements for Energy-Harvesting-Driven Edge Devices Using Task-Offloading Approaches",
+    "authors": "Ben Ammar, Meriam, Ben Dhaou, Imed, El Houssaini, Dhouha, Sahnoun, Salwa, Fakhfakh, Ahmed, Kanoun, Olfa"
+  },
+  {
+    "doi": "10.1109/JIOT.2021.3123406",
+    "year": 2023,
+    "journal": "IEEE Internet of Things Journal",
+    "volume": "10",
+    "issue": "4",
+    "page": "2954-2966",
+    "title": "Intelligent Delay-Aware Partial Computing Task Offloading for Multiuser Industrial Internet of Things Through Edge Computing",
+    "authors": "Deng, Xiaoheng, Yin, Jian, Guan, Peiyuan, Xiong, Neal N., Zhang, Lan, Mumtaz, Shahid"
+  },
+  {
+    "doi": "10.1109/ACCESS.2023.3302518",
+    "year": 2023,
+    "journal": "IEEE Access",
+    "volume": "11",
+    "issue": "",
+    "page": "83150-83170",
+    "title": "Deep Reinforcement Learning-Based Task Offloading and Resource Allocation for Industrial IoT in MEC Federation System",
+    "authors": "Mai Do, Huong, Tran, Tuan Phong, Yoo, Myungsik"
+  },
+  {
+    "doi": "10.1109/TMC.2020.2994232",
+    "year": 2021,
+    "journal": "IEEE Transactions on Mobile Computing",
+    "volume": "20",
+    "issue": "10",
+    "page": "2992-3005",
+    "title": "Multi-Objective Computation Sharing in Energy and Delay Constrained Mobile Edge Computing Environments",
+    "authors": "Bozorgchenani, Arash, Mashhadi, Farshad, Tarchi, Daniele, Salinas Monroy, Sergio A."
+  },
+  {
+    "doi": "10.1109/JIOT.2020.3033521",
+    "year": 2021,
+    "journal": "IEEE Internet of Things Journal",
+    "volume": "8",
+    "issue": "4",
+    "page": "2163-2176",
+    "title": "EEDTO: An Energy-Efficient Dynamic Task Offloading Algorithm for Blockchain-Enabled IoT-Edge-Cloud Orchestrated Computing",
+    "authors": "Wu, Huaming, Wolter, Katinka, Jiao, Pengfei, Deng, Yingjun, Zhao, Yubin, Xu, Minxian"
+  },
+  {
+    "doi": "10.1186/s13638-021-01941-3",
+    "year": 2021,
+    "journal": "EURASIP Journal on Wireless Communications and Networking",
+    "volume": "2021",
+    "issue": "1",
+    "page": "",
+    "title": "Energy-aware task offloading with deadline constraint in mobile edge computing",
+    "authors": "Li, Zhongjin, Chang, Victor, Ge, Jidong, Pan, Linxuan, Hu, Haiyang, Huang, Binbin"
+  },
+  {
+    "doi": "10.3390/s19051105",
+    "year": 2019,
+    "journal": "Sensors",
+    "volume": "19",
+    "issue": "5",
+    "page": "1105",
+    "title": "Energy-Efficient Collaborative Task Computation Offloading in Cloud-Assisted Edge Computing for IoT Sensors",
+    "authors": "Liu, Fagui, Huang, Zhenxi, Wang, Liangming"
+  }
+]

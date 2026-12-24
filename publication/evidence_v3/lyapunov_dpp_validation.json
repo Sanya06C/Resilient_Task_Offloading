@@ -1,0 +1,58 @@
+{
+  "2.0": {
+    "Normal": {
+      "j_per_completed": 0.7385,
+      "violation_pct": 3.1
+    },
+    "Medium": {
+      "j_per_completed": 1.0641,
+      "violation_pct": 13.69
+    },
+    "High": {
+      "j_per_completed": 1.3337,
+      "violation_pct": 24.49
+    }
+  },
+  "5.0": {
+    "Normal": {
+      "j_per_completed": 0.7374,
+      "violation_pct": 3.25
+    },
+    "Medium": {
+      "j_per_completed": 1.0621,
+      "violation_pct": 13.73
+    },
+    "High": {
+      "j_per_completed": 1.3094,
+      "violation_pct": 23.88
+    }
+  },
+  "10.0": {
+    "Normal": {
+      "j_per_completed": 0.7269,
+      "violation_pct": 3.63
+    },
+    "Medium": {
+      "j_per_completed": 1.0475,
+      "violation_pct": 13.37
+    },
+    "High": {
+      "j_per_completed": 1.2895,
+      "violation_pct": 23.81
+    }
+  },
+  "20.0": {
+    "Normal": {
+      "j_per_completed": 0.7135,
+      "violation_pct": 4.63
+    },
+    "Medium": {
+      "j_per_completed": 1.0227,
+      "violation_pct": 12.67
+    },
+    "High": {
+      "j_per_completed": 1.243,
+      "violation_pct": 23.14
+    }
+  }
+}

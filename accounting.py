@@ -125,6 +125,28 @@ class EpisodeAccounting:
         row["ue_only_total_energy"] = sum(row[k] for k in (
             "local_ue_computation_energy", "ue_transmission_energy", "ue_idle_energy"))
         row["total_system_energy"] = row["ue_only_total_energy"] + row["edge_computation_energy"]
+        # Effective / SLA-adjusted energy and wasted-energy accounting (for power_time_v1).
+        completed_count = int(success.sum())
+        row["goodput_fraction"] = ratio(completed_count)
+        row["ue_energy_per_completed_task_j"] = (
+            float(row["ue_only_total_energy"] / completed_count) if completed_count else None)
+        row["system_energy_per_completed_task_j"] = (
+            float(row["total_system_energy"] / completed_count) if completed_count else None)
+        if self.energy_model == "power_time_v1":
+            task_active_ue_j = (
+                self.task_active_seconds["local"] * env.ue_p_comp
+                + self.task_active_seconds["tx"] * env.ue_p_tran)
+            wasted_active_j = float(task_active_ue_j[failed].sum())
+            useful_active_j = float(task_active_ue_j[success].sum())
+            row["wasted_ue_active_energy_j"] = wasted_active_j
+            row["useful_ue_active_energy_j"] = useful_active_j
+            row["wasted_ue_energy_fraction"] = (
+                float(wasted_active_j / row["ue_only_total_energy"])
+                if row["ue_only_total_energy"] > 0 else 0.0)
+        else:
+            row["wasted_ue_active_energy_j"] = None
+            row["useful_ue_active_energy_j"] = None
+            row["wasted_ue_energy_fraction"] = None
         row.update({"legacy_" + k: v for k, v in legacy.items()})
         row["legacy_ue_only_total_energy"] = sum(legacy[k] for k in (
             "local_ue_computation_energy", "ue_transmission_energy", "ue_idle_energy"))
@@ -207,8 +229,16 @@ def aggregate(rows):
                        "sum": float(np.sum(values))}
     n = sum(r["arrived_tasks"] for r in rows)
     successes = sum(r["completed_tasks"] for r in rows)
+    total_ue_j = sum(r["ue_only_total_energy"] for r in rows)
+    total_sys_j = sum(r["total_system_energy"] for r in rows)
     result["pooled_deadline_violation_fraction"] = sum(r["deadline_violations"] for r in rows) / n if n else None
+    result["pooled_goodput_fraction"] = successes / n if n else None
     result["pooled_offloaded_fraction"] = sum(r["offloaded_tasks"] for r in rows) / n if n else None
     result["pooled_completed_latency_seconds"] = sum(
         (r["average_latency_seconds"] or 0) * r["completed_tasks"] for r in rows) / successes if successes else None
+    result["pooled_ue_energy_per_completed_task_j"] = total_ue_j / successes if successes else None
+    result["pooled_system_energy_per_completed_task_j"] = total_sys_j / successes if successes else None
+    if rows[0].get("wasted_ue_active_energy_j") is not None:
+        wasted_j = sum(r["wasted_ue_active_energy_j"] for r in rows)
+        result["pooled_wasted_ue_energy_fraction"] = wasted_j / total_ue_j if total_ue_j > 0 else 0.0
     return result

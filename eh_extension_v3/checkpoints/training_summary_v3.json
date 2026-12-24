@@ -1,0 +1,222 @@
+{
+  "seed_101": {
+    "eh_aware_v3": {
+      "seed": 101,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 43.39,
+      "sha256": "97173c6db9d704680aa5c561f49d98d90db30108ef9e6abb7c215733b2b6611e"
+    },
+    "non_eh_retrained": {
+      "seed": 101,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 130.82,
+      "sha256": "8b1261f92a2ff51bfc146a5c4e38e9f21380666c5f66f120e670429f04daa329"
+    }
+  },
+  "seed_202": {
+    "eh_aware_v3": {
+      "seed": 202,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 42.66,
+      "sha256": "5749f0bef7f2ea22679810a92810ec93ecf8689893d2c676ca59279a6ae18487"
+    },
+    "non_eh_retrained": {
+      "seed": 202,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 129.45,
+      "sha256": "e31e854e6f327fef734e519890483b71efbc4a61977efb6eb2acc319a0e9a329"
+    }
+  },
+  "seed_303": {
+    "eh_aware_v3": {
+      "seed": 303,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 43.76,
+      "sha256": "60e66f9780edc8954e239efa8cb4fcaf391812685f2c6268a783297042e64f58"
+    },
+    "non_eh_retrained": {
+      "seed": 303,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 134.08,
+      "sha256": "ba0eb500290c2f341e6118c4742e3136b56d124da46b4257da14da3cc087a503"
+    }
+  },
+  "seed_404": {
+    "eh_aware_v3": {
+      "seed": 404,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 43.51,
+      "sha256": "3d7076142ab7975265070d3d1741b1cc7cb40348ceb6f1ffb30e5970b0b42993"
+    },
+    "non_eh_retrained": {
+      "seed": 404,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 132.46,
+      "sha256": "7c72d55e2d49ab8df49c0ed07986b33794319f980c94ff968f1c30d344c63167"
+    }
+  },
+  "seed_505": {
+    "eh_aware_v3": {
+      "seed": 505,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 44.14,
+      "sha256": "6c0f169dfbbdbab51288596449b11a07511b0ed0c3858f32976b3d8464b5fa56"
+    },
+    "non_eh_retrained": {
+      "seed": 505,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 133.69,
+      "sha256": "8429c6b035e29c90095b492cc6d5c826d24a0bff80e0e17a03ed02e223cdd547"
+    }
+  },
+  "seed_606": {
+    "eh_aware_v3": {
+      "seed": 606,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 44.04,
+      "sha256": "d427bba3726e9aafa4516614b76f1ff5abf7a8ccecbfe88c8da3258e59a8909d"
+    },
+    "non_eh_retrained": {
+      "seed": 606,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 129.41,
+      "sha256": "89e7509d7c5dcb35fb63b0a53177f2c42611df313d899c3c10f49c70e8dc79ef"
+    }
+  },
+  "seed_707": {
+    "eh_aware_v3": {
+      "seed": 707,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 42.59,
+      "sha256": "7d0b53efa5f44c850b8841db8f451315753c2de4078e95f42f2b889eaf169e68"
+    },
+    "non_eh_retrained": {
+      "seed": 707,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 133.37,
+      "sha256": "19382ee89929c31e45fed2b1cb44ce98563b022e0d559b12b2c277c4eb5b4e67"
+    }
+  },
+  "seed_808": {
+    "eh_aware_v3": {
+      "seed": 808,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 44.19,
+      "sha256": "107dae86fd9d07720f72e6fcbbda09806afaadbf05d9c84bca3db3e98bf6dc84"
+    },
+    "non_eh_retrained": {
+      "seed": 808,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 131.53,
+      "sha256": "324dc9e6b9b0186029e1b7d51be16122b3d5a81a2fcea431e0b81a8cca2d2192"
+    }
+  },
+  "seed_909": {
+    "eh_aware_v3": {
+      "seed": 909,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 43.96,
+      "sha256": "260ee7099d0a8e6688708674f5e4705d90518f44e4c23af4fbeb6124d9c69127"
+    },
+    "non_eh_retrained": {
+      "seed": 909,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 133.97,
+      "sha256": "17964e25d2fb55822d5b1cb816d0d712a20f2d97fc487044398cbd529de956c4"
+    }
+  },
+  "seed_1010": {
+    "eh_aware_v3": {
+      "seed": 1010,
+      "mode": "eh_aware_v3",
+      "eh_aware": true,
+      "n_features": 11,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 44.03,
+      "sha256": "5ea87c5eee4298b31c95aed3f266d9c65dc3acc1ae8d3b596b0dfb5e87a2d77a"
+    },
+    "non_eh_retrained": {
+      "seed": 1010,
+      "mode": "non_eh_retrained",
+      "eh_aware": false,
+      "n_features": 9,
+      "train_episodes": 200,
+      "gradient_steps": 6000,
+      "elapsed_seconds": 132.94,
+      "sha256": "b805a1d743601675c66d4db8420d7ec25a6635793dcfcec68d318009be239543"
+    }
+  }
+}

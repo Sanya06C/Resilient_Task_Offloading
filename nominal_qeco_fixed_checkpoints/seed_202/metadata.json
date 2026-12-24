@@ -1,0 +1,92 @@
+{
+  "seed": 202,
+  "mode": "nominal_fixed",
+  "trainer": "ShieldedNumpyD3QN",
+  "train_episodes": 250,
+  "total_gradient_steps": 8750,
+  "elapsed_seconds": 191.43,
+  "n_features": 9,
+  "hidden_units": 64,
+  "gamma_in": null,
+  "reward_formula": "-E_UE - 4.0*I[viol] - 0.03*D",
+  "training_envelope": [
+    14.0,
+    14.0
+  ],
+  "feasible_masked_bootstrap": false,
+  "ewma_curriculum_fraction": 0.0,
+  "checkpoint_file": "nominal_qeco_fixed.npz",
+  "checkpoint_sha256": "c3720ef08d49c1221e0d8d46173b14d2a3989820b041c36947523546d45c6243",
+  "validation_20ep": {
+    "Normal": {
+      "ue_energy_j": 399.552,
+      "j_per_completed": 0.7088,
+      "violation_pct": 5.66,
+      "wasted_ue_pct": 7.28,
+      "offload_pct": 69.9
+    },
+    "Medium": {
+      "ue_energy_j": 533.237,
+      "j_per_completed": 1.0775,
+      "violation_pct": 17.18,
+      "wasted_ue_pct": 22.34,
+      "offload_pct": 59.29
+    },
+    "High": {
+      "ue_energy_j": 592.304,
+      "j_per_completed": 1.3445,
+      "violation_pct": 26.27,
+      "wasted_ue_pct": 35.1,
+      "offload_pct": 54.54
+    },
+    "Extreme_OOD": {
+      "ue_energy_j": 632.885,
+      "j_per_completed": 1.6428,
+      "violation_pct": 35.53,
+      "wasted_ue_pct": 46.5,
+      "offload_pct": 51.17
+    }
+  },
+  "milestones": [
+    {
+      "episode": 50,
+      "epsilon": 0.7511,
+      "grad_steps": 1750,
+      "loss": 0.45438,
+      "last_ue_j": 440.2,
+      "last_viol_pct": 10.75
+    },
+    {
+      "episode": 100,
+      "epsilon": 0.4971,
+      "grad_steps": 3500,
+      "loss": 0.89873,
+      "last_ue_j": 437.71,
+      "last_viol_pct": 5.42
+    },
+    {
+      "episode": 150,
+      "epsilon": 0.243,
+      "grad_steps": 5250,
+      "loss": 0.38309,
+      "last_ue_j": 416.75,
+      "last_viol_pct": 2.28
+    },
+    {
+      "episode": 200,
+      "epsilon": 0.05,
+      "grad_steps": 7000,
+      "loss": 0.47675,
+      "last_ue_j": 404.84,
+      "last_viol_pct": 2.31
+    },
+    {
+      "episode": 250,
+      "epsilon": 0.05,
+      "grad_steps": 8750,
+      "loss": 0.45463,
+      "last_ue_j": 415.05,
+      "last_viol_pct": 3.54
+    }
+  ]
+}

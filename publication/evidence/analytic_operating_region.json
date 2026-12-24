@@ -1,0 +1,106 @@
+{
+  "parameters": {
+    "p_local_w": 2,
+    "p_tx_w": 2.3,
+    "p_idle_w": 0.1,
+    "c_local": 2.6,
+    "c_nom": 14,
+    "c_edge": 42,
+    "densities": [
+      0.197,
+      0.297,
+      0.397
+    ],
+    "max_delay_slots": 10,
+    "duration_s": 0.1
+  },
+  "tx_only_breakeven_capacity": {
+    "0.197": 15.177664974619287,
+    "0.297": 10.067340067340067,
+    "0.397": 7.531486146095717
+  },
+  "mean_density_breakeven_capacity": 10.067340067340067,
+  "idle_adjusted_breakeven_capacity": {
+    "m_edge_1": {
+      "0.197": 15.224789322522334,
+      "0.297": 10.098597631437373,
+      "0.397": 7.554870268354912
+    },
+    "m_edge_5": {
+      "0.197": 15.41624979284184,
+      "0.297": 10.225593296935498,
+      "0.397": 7.649877101233861
+    },
+    "m_edge_10": {
+      "0.197": 15.662455256363884,
+      "0.297": 10.388901297992208,
+      "0.397": 7.7720495856516
+    }
+  },
+  "regime_classification": {
+    "Normal": {
+      "capacity": 14.0,
+      "regime": "selective_density_dependent",
+      "beneficial_density_fraction_m1": 0.6666666666666666,
+      "beneficial_density_fraction_m5": 0.6666666666666666,
+      "beneficial_densities_tx_only": [
+        0.297,
+        0.397
+      ]
+    },
+    "Medium": {
+      "capacity": 8.48769868957287,
+      "regime": "selective_density_dependent",
+      "beneficial_density_fraction_m1": 0.3333333333333333,
+      "beneficial_density_fraction_m5": 0.3333333333333333,
+      "beneficial_densities_tx_only": [
+        0.397
+      ]
+    },
+    "High": {
+      "capacity": 6.326878361484239,
+      "regime": "feasibility_only_energy_penalty",
+      "beneficial_density_fraction_m1": 0.0,
+      "beneficial_density_fraction_m5": 0.0,
+      "beneficial_densities_tx_only": []
+    }
+  },
+  "alpha_sensitivity": {
+    "0.3333": {
+      "alpha": 0.3333333333333333,
+      "mean_density_crossover_M": 2.6893039516553485,
+      "per_density_crossover_M": {
+        "0.197": 1.0,
+        "0.297": 2.6893039516553485,
+        "0.397": 6.423061233817839
+      }
+    },
+    "0.5000": {
+      "alpha": 0.5,
+      "mean_density_crossover_M": 1.933866958982562,
+      "per_density_crossover_M": {
+        "0.197": 1.0,
+        "0.297": 1.933866958982562,
+        "0.397": 3.455371192715966
+      }
+    },
+    "0.6667": {
+      "alpha": 0.6666666666666666,
+      "mean_density_crossover_M": 1.639909738874475,
+      "per_density_crossover_M": {
+        "0.197": 1.0,
+        "0.297": 1.639909738874475,
+        "0.397": 2.53437590617845
+      }
+    },
+    "1.0000": {
+      "alpha": 1.0,
+      "mean_density_crossover_M": 1.3906354515050168,
+      "per_density_crossover_M": {
+        "0.197": 1.0,
+        "0.297": 1.3906354515050168,
+        "0.397": 1.8588628762541808
+      }
+    }
+  }
+}

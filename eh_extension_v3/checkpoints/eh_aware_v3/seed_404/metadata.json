@@ -1,0 +1,10 @@
+{
+  "seed": 404,
+  "mode": "eh_aware_v3",
+  "eh_aware": true,
+  "n_features": 11,
+  "train_episodes": 200,
+  "gradient_steps": 6000,
+  "elapsed_seconds": 43.51,
+  "sha256": "3d7076142ab7975265070d3d1741b1cc7cb40348ceb6f1ffb30e5970b0b42993"
+}

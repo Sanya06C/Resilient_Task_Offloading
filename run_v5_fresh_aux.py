@@ -847,7 +847,11 @@ def main() -> None:
     for tr in phy_tiers:
         phy_sum[tr] = {}
         for pol in phy_pols:
-            sub = sorted([r for r in phyrecs if r["tier"] == tr and r["policy"] == pol and abs(r["drop_prob"]) < 1e-9], key=lambda x: seeds10.index(x["seed"]))
+            seen_s = {}
+            for r in phyrecs:
+                if r["tier"] == tr and r["policy"] == pol and abs(r["drop_prob"]) < 1e-9:
+                    seen_s[r["seed"]] = r
+            sub = [seen_s[sd] for sd in seeds10]
             phy_sum[tr][pol] = {m: seed_stats_v3([r[m] for r in sub]) for m in metrics_full + ["arq_drops_per_ep"]}
     phy_sum["PHY_Benign"] = {}
     for pol in benign_pols:

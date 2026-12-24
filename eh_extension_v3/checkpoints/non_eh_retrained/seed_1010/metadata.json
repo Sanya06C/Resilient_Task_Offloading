@@ -1,0 +1,10 @@
+{
+  "seed": 1010,
+  "mode": "non_eh_retrained",
+  "eh_aware": false,
+  "n_features": 9,
+  "train_episodes": 200,
+  "gradient_steps": 6000,
+  "elapsed_seconds": 132.94,
+  "sha256": "b805a1d743601675c66d4db8420d7ec25a6635793dcfcec68d318009be239543"
+}
